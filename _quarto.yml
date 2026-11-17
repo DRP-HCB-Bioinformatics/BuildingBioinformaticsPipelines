@@ -1,0 +1,20 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Script Writing"
+  sidebar:
+    contents:
+      - href: index.qmd
+        text: Home
+      - href: 02_Snakemake.qmd
+        text: Snakemake
+      
+       
+format:
+  html:
+    theme: cosmo
+    css: challengestyles.css
+    toc: true
+    link-external-newwindow: true

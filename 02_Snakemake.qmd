@@ -1,22 +1,20 @@
 ---
-title: "Script Writing"
+title: "Building Bioinformatics Pipelines"
 ---
 
 ```{=html}
 <script src="https://kit.fontawesome.com/ece750edd7.js" crossorigin="anonymous"></script>
 ```
 
-Bash is great for creating easy workflows and scripts. However if we want to create workflows that are robust, reuseable and shareable in a clear and easy way, bash might not be the best way to go. For flexible workflow creation, several methods are available, most famous are [NextFlow](https://www.nextflow.io/) and [Snakemake](https://snakemake.readthedocs.io/en/stable/).
+Bash is great for creating easy workflows and scripts. One of the downsides of Bash is, if any command fails to run, we have to run from the beginning every command again. As a solution, there are several methods available that can create workflows that are robust, reuseable and shareable in a clear and easy way. For flexible workflow creation, the most famous methods are [NextFlow](https://www.nextflow.io/) and [Snakemake](https://snakemake.readthedocs.io/en/stable/).
 
-During one of our previous workshops, we downloaded data, ran fastqc and then merged results with multiqc. During this part of the workshop we will recreate the workflow and write it in Snakemake. To make sure the data is available for everyone, please copy or download the files
-
-!!!!!!
+During one of our previous workshops, we downloaded sequencing data that we will use again today. To make sure the data is available for everyone, please copy or download the files.
 
 ``` bash
 cp DATA
 ```
 
-To start working with Snakemake, we will take a look at a command that counts the number of sequences within a fastq file. This might not be the most useful command, but a good place to start. To run it for a single sample, run the following command.
+To start working with Snakemake, we will take a look at a simple command that counts the number of sequences within a zipped fastq file. This might not be the most exciting command, but a good place to start. To run it for a single sample, run the following command.
 
 ``` bash
 echo $(zcat data/SRR15372747_1.fastq.gz | wc -l) / 4  |bc > SRR15372747_1.fastq.count
@@ -34,30 +32,34 @@ What file is generated at the end of this command? What is inside the file?
 ::: solution
 <h2><i class="far fa-eye"></i> Solution:</h2>
 
-The command generates the `SRR15372747_1.fastq.count` file which contains the number of reads found in `SRR15372747_1.fastq.gz`
+The command generates the `SRR15372747_1.fastq.count` file which contains the number of reads found in `SRR15372747_1.fastq.gz`.
 
 :::
+</details>
+::::
 
-This is a simple example, but it is import to know what we want before writing code with Snakemake. It is good to know what files go in, which files come out and what the command needs to be run to get from the input to the output.
+It is import to know what we want our script to do before writing code with Snakemake. We need to know what files go in, which files come out and what the command needs to be run to get from the input to the output.
 But first, what actually is Snakemake?
 
 ## Snakemake
 
-Snakemake enables the writing of reliable, scalable and reproducible scientific workflows as a series of chained **rules**. Simple workflows to replace shell scripts can be written in a few lines of code, while for more complex cases there is support for conda integration, software containers, cluster execution, cloud execution, etc. You can also add Python and R code directly into your workflow.
+Snakemake can help the writing of reliable, scalable and reproducible scientific workflows as a series of chained **rules**. Simple workflows to replace shell scripts can be written in a few lines of code, while for more complex cases there is support for conda integration, software containers, cluster execution, cloud execution, etc. You can also add Python and R code directly into your workflow.
 
-Snakemake needs to be installed for us to be able to run workflows. The workflow files themselves are saved in normal text files, nothing but a text editor is needed to create a pipeline, however there are some rules that we need to be aware of. 
+Snakemake needs to be installed to be able to run workflows. Snakemake workflow are run from code written in normal text files. Nothing but a text editor is needed to create a pipeline, however there are some rules that we need to be aware of. 
 
 :::: key-points
 <h2><i class="fas fa-pencil-alt"></i> Key points:</h2>
 
 - The file is named Snakefile - with a capital S and no file extension.
-- Some lines are indented (similar to Python). Indents must be with space characters, not tabs.
+- Lines are indented (similar to Python). Indents must be with space characters, not tabs.
 
 ::::
 
+The first rule is flexible, but for ease of use for now we will create a workflow in a file named `Snakefile`. To be able to write Snakemake workflows, We need to understand how to write something called a `rule`.
+
 ### Rules
 
-Snakemake works with chunks of code that are called rules. These rules are commands that are part of the workflow. Each rule needs a definition of what is the input we need, what is the output we expect, and what happens within the rule. Each rule also has a name, often a description of what is being done within the rule. Lets look at the following rule. This is the example of a rule of the command we looked at before, the command which counts the number of sequences in a fastq file.
+Snakemake works with chunks of code that are called rules. These rules are commands that are part of the workflow. Each rule needs a definition of what is the input we need, what is the output we expect, and what happens within the rule. Each rule also has a name, often a description of what is being done within the rule. Lets look at the following rule. This is the example of a rule of the command we looked at before (the command which counts the number of sequences in a zipped fastq file).
 
 ``` bash
 # New generic read counter
@@ -68,7 +70,7 @@ rule countreads:
         "echo $(zcat {input} | wc -l) / 4  |bc > {output}"
 ```
 
-This rule named `countreads` is not very flexible, the names of the files are set within the rule. We need to write rules that are written in a generic way. To be able to do this, Snakemake uses things called **wildcards** and **placeholders**. For the rule written above, the generic version using these **wildcards** and **placeholders** is shown below.
+This rule named `countreads` is not very flexible, the names of the files are set within the rule, meaning the rule will only work for a single file. What we generally want is rules that will work on more than just one sample. For that, we need to write rules that are generic. Snakemake uses things called **wildcards** and **placeholders** to create flexible rules. The generic version of the rule above using these **wildcards** and **placeholders** is shown below.
 
 ``` bash
 # New generic read counter
@@ -79,27 +81,25 @@ rule countreads:
         "echo $(zcat {input} | wc -l) / 4  |bc > {output}"
 ```
 
-In this rule, the `{sample}` is a wildcard. A wildcard can contain any name that is location for use. Using the same wildcards in the input and output is what tells Snakemake how to match input files to output files. Multiple wildcards can be used within one rule. The placeholders are `{input}` and `{output}`. These are defined names that refer to the input and output defined in the rule. 
-
-The rules have rules.
+In this rule, `{sample}` is a wildcard. A wildcard can contain any name that can be replaced by a name. Using the same wildcards in the input and output is what tells Snakemake how to create output files from input files and tie them together. Multiple wildcards can be used within one rule if need. The placeholders are `{input}` and `{output}`. These are defined names that refer to the input and output defined in the rule. There are other placeholder names that we will look at later on in the workshop. Before we move on, we need to know the rules of the rules.
 
 :::: key-points
 <h2><i class="fas fa-pencil-alt"></i> Key points:</h2>
 
-- The rule definition starts with the keyword rule followed by the rule name, then a colon.
+- The `rule` definition starts with the keyword rule followed by the rule name, then a colon.
 - You may use letters, numbers or underscores, but the rule name must begin with a letter and may not be a keyword.
-- The keywords input, output, shell are all followed by a colon.
+- The keywords input, output, shell are indented and are all followed by a colon.
 - The file names and the shell command are all in "quotes".
 
 ::::
 
-Lets take a look and see what happens when we run this rule. Make sure to save the rule in a file named `Snakefile`
+Save this rule into a file, make sure the file named `Snakefile`. We can use `nano` to do this on the server. Once saved into a file, lets take a look and see what happens when we run this rule. 
 
 ```  bash
 snakemake -j 1 -p SRR15372746_1.fastq.count
 ```
 
-In this command the `-j` indicates how many cores can be used, `-F` forces files to be generated, and `-p` indicates which file we want to be generated as output. 
+In this command the `-j` indicates how many cores can be used and `-p` indicates which file we want to be generated as output. 
 
 :::: challenge
 <h2><i class="fas fa-pencil-alt"></i> Challenge:</h2>
@@ -123,16 +123,16 @@ snakemake -j 1 -p SRR15372746_2.fastq.count
 </details>
 ::::
 
-Eventhough we did not define files within the Snakefile, snakemake can figure out what it needs to do from the output file we want. 
-However, having to run the command for each of our files is not ideal. Luckily for us, in Snakemake (like in python) can define arrays of names. To add an array to the top of Snakemake, we can add the following to the Snakemake file. 
+Eventhough we did not define exactly which files we want within the Snakefile, Snakemake can figure out what it needs to do from the output file we told it to create. 
+However, having to run the command for each of our files is not ideal. Luckily for us, in Snakemake (like in Python), we can define arrays. To add an array to the top of Snakemake, we can add the following to our file. 
 
 ```  bash
 samples = ["SRR15372746_1", "SRR15372746_2", "SRR15372747_1", "SRR15372747_2", "SRR15372748_1", "SRR15372748_2", "SRR15372749_1", "SRR15372749_2", "SRR15372750_1", "SRR15372750_2", "SRR15372751_1", "SRR15372751_2""]
 ```
 
-In itself, this will not do anything. However we can write a rule at the top that defines what outputs we want from the script itself. This rule is called `all`. One rule to rule it all.
+In itself, this will not do anything if we were to run it now. To run the count command for each one of our inputs,  we can write a rule at the top that defines what outputs we want from the script itself. This rule is called `all`. One rule to rule it all.
 
-To tell Snakemake we want multiple outputs, we can use a function called `expand`, which can create outputs using an array of names. Since we have defined an array for all the samples in our folder, we can use that array to define we want a count file for all samples. The `all` rule would look as followed:
+To tell Snakemake we want multiple files, we can use a function called `expand`, which can create outputs using an array of names. Since we have defined an array for all the samples in our folder, we can use that array to define we want a count file for all samples. The `all` rule would look as followed:
 
 ``` bash
 # One rule to rule the output
@@ -141,7 +141,7 @@ rule all:
 
 ```
 
-Add this to the top of your Snakemake file. Once the array and the `all`  rule are in place, we can call snakemake to generate all the results. Because we defined the output we expected, we do not need to tell snakemake which files to create. 
+Once the array and the `all`  rule are in place within our Snakefile, we can call Snakemake to generate all the results. Because we defined the output we expected, we do not need to tell Snakemake which files to create. 
 
 ```  bash
 snakemake -j 1
@@ -166,7 +166,7 @@ At the top when running Snakemake, it now says which rules it is going to run an
 </details>
 ::::
 
-This is amazing, but still not the full magic of Snakemake. At this point, we fully define which files Snakemake should be creating, however if we want a pipeline that fully automates, Snakemake will have to grab the names from the files we have and create the output we want without our input. Snakemake can do this using a standard package which is called glob. The example below will grab the names from the files in the data folder. Again we use a wildcard, however in this case we use it to extract the names from the files. This means we can replace the array and automatically grab the sample names from the files we have. 
+This is amazing, but still we have not unlocked the full magic of Snakemake. At this point, we fully define which files Snakemake should be creating, however if we want a pipeline that is fully automated, Snakemake should be able to grab the names from the files we have and create the output we want without our input. Snakemake can do this using a standard package which is called glob. The example below will grab the names from the files in the data folder. Again, we use a wildcard, however in this case we use it to extract the names from the files. This means we can replace the array and automatically grab the sample names from the files we have. 
 
 ```  bash
 from glob import glob
@@ -193,31 +193,31 @@ rule countreads:
         "echo $(zcat {input} | wc -l) / 4  |bc > {output}"
 ```  
 
-Okay lets run it. 
+Save this to the Snakemake file. Okay lets run it. 
 
 ```  bash
 snakemake -j 1
 ```
 
-Snakemake tells us that all the files are already created. One of the powers of Snakemake is that it checks whether expected output already exists, and if they are already created, Snakemake will not rerun rules. However if we make changes in the input...
+Snakemake tells us that all the files are already created. This is one of the powers of Snakemake, it checks whether expected output already exists, and if they exists, Snakemake will not rerun rules. However if we make changes in the input...
 
 ```  bash
 touch data/SRR15372746_1.fastq.gz
 ```
 
-And rerun Snakemake... 
+And run Snakemake... 
 
 ```  bash
 snakemake -j 1
 ```
 
-Snakemake will rerun the command only for changed file. It checks if any changes have been made to the file since the output was generated. If we want to force all the output to be regenerated, we can also force Snakemake using the `-F` flag. 
+Snakemake will rerun the command only for changed file. Snakemake checks if any changes have been made to the input file since the output was generated. If we want to force all the output to be regenerated, we can also force Snakemake using the `-F` flag. 
 
 ```  bash
 snakemake -j 1 -F
 ```
 
-To each Snakemake script, we can add multiple rules. For each rule, we need to know the input, the output and the command we want to run. One of the commands often run for fastq files is FastQC. Lets test the command first on the command line to check what the command is and which files are generated. 
+Currently, we only have a single rule within our Snakemake script, however we can add multiple rules. Previously for our fastq files, we ran FastQC and MultiQC. Lets add these to our workflow. For each rule, we need to know the input, the output and the command we want to run. We will test the command first on the command line to check what the command is and which files are generated. 
 
 ```  bash
 fastqc data/SRR15372746_1.fastq.gz
@@ -229,7 +229,7 @@ The command has an input, however on the command file the output is not defined.
 ls data
 ```
 
-The output files from FastQC are `SRR15372746_1_fastqc.html` and `SRR15372746_1_fastqc.zip`. Two output files makes things interesting, however Snakemake can define multiple outputs. In this case, the output could be the following. 
+The output files from FastQC are `SRR15372746_1_fastqc.html` and `SRR15372746_1_fastqc.zip`. Two output files makes things interesting, since we only defined single inputs or outputs in our rules so far. Snakemake rule can have multiple outputs or inputs defined. Each input or output will have its own name added to the definition. In this case, the output could be the following. 
 
 ```  bash
 output:
@@ -252,7 +252,7 @@ Looking at the rule that we already have, can you add a new rule to the Snakemak
 The first thing to add is the rule. Similar to the previous rule, we need to create a generic piece of code that will run FastQC indepent of which sample we want to look at. For the FastQC command, the rule would look as followed:
 
 ``` bash
-# New generic read counter
+# Run fastqc for fastq files
 rule fastqcrun:
     input:  "data/{sample}.fastq.gz"
     output:
@@ -270,7 +270,7 @@ rule fastqcrun:
 :::: challenge
 <h2><i class="fas fa-pencil-alt"></i> Challenge:</h2>
 
-Add to the rule `all` so that Snakemake will know to automatically generate the FastQC results. Similar to the `output` part we used previously, we can change an input to expect more than one result. 
+Edit the rule `all` so that Snakemake will know to automatically generate the FastQC results. Similar to the `output` part we used previously, we can change an input to expect more than one result. 
 
 <details>
 
@@ -285,8 +285,8 @@ To add to the rule `all`, we can define multiple inputs by adding a line. Make s
 # One rule to rule the output
 rule all:
     input:  
-        expand("{sample}.fastq.count", sample=samples),
-        expand("{sample}_fastqc.html", sample=samples)
+        counts = expand("{sample}.fastq.count", sample=samples),
+        fastqcs = expand("data/{sample}_fastqc.html", sample=samples)
 ```  
 
 :::
@@ -300,7 +300,7 @@ Now run snakemake and check if files are being generated. Run Snakemake using 2 
 snakemake -j 2
 ```
 
-Snakemake should now be running two commands at the same time. One of the powerful 
+Snakemake should now be running two commands at the same time. Another one of Snakemakes powers is knowing how many cores or threads it can used and using them to the fullest extent.
 
 ### Threads
 
@@ -310,10 +310,10 @@ Snakemake can run multiple jobs at the same time, using a set number of threads 
 fastqc -t 2 data/SRR15372746_1.fastq.gz
 ```
 
-To make sure that Snakemake can distribute jobs well and allow commands to use multiple threads, we can set the number of threads for each of the rules. For the FastQC that would look as followed.
+We can add this to Snakemake as well. To make sure that Snakemake can distribute jobs well and allow commands to use multiple threads, we can set the number of threads for each of the rules. For the FastQC that would look as followed.
 
 ``` bash
-# New generic read counter
+# Run fastqc for fastq files
 rule fastqcrun:
     input:  "data/{sample}.fastq.gz"
     output:
@@ -324,8 +324,77 @@ rule fastqcrun:
         "fastqc -t {threads} {input}"
 ```  
 
-We can set the optimal number of threads for each rule. When running Snakemake we can set the number of threads we have. Even if the number of threads we have available is lower than the optimal, snakemake will figure out how to distribute the threads. 
+Here again we use a placeholder in the command named `threads`. We can set the optimal number of threads for each rule and then when running Snakemake we can set the number of threads we have. Even if the number of threads we have available is lower than the optimal set for a rule, snakemake will figure out how to distribute the threads. 
 
 ```  bash
-snakemake -j 2
+snakemake -j 2 -F
 ```
+
+In this case, it will use 2 threads for each command, running only a single command at a time. 
+
+### Linking Rules
+
+So far, we have only looked at independent rules. The power of Snakemake is that we can link rules to each other. A step often made after FastQC is running MultiQC, to create a single report for all the samples we are looking at. For the MultiQC command, we can run it providing the folder or specify the files to use. The command for MultiQC is the following. 
+
+```  bash
+multiqc -o multiqc_report data
+```
+
+Our input for MultiQC is all the FastQC results, the output of the command is a folder. Both of these make things complicated in the creation of the rule. We used `expand` previously in the rule `all`, we can use it again for the input definition of the rule. In some cases it might be better to define the output as a file within the output folder, especially if we need the output in another linked rule. If the output is unrelated to any of the following rules, we can use `directory` to define the output. The rule would be as followed. 
+
+
+``` bash
+# New generic read counter
+rule multiqcrun:
+    input:  expand("data/{sample}_fastqc.zip", sample=samples)
+    output: directory("multiqc_report")
+    shell:
+        "multiqc -o multiqc_report {input}"
+```  
+
+To define this as the expected output, we can remove the fastqc results from the `all` rule, as they will be needed for the MultiQC. 
+
+:::: challenge
+<h2><i class="fas fa-pencil-alt"></i> Challenge:</h2>
+
+Change the rule `all` to expected the multiqc output.
+
+<details>
+
+<summary>Solution</summary>
+
+::: solution
+<h2><i class="far fa-eye"></i> Solution:</h2>
+
+We can use `directory` in the rule `all`.
+
+``` bash
+# One rule to rule the output
+rule all:
+    input:  
+        counts = expand("{sample}.fastq.count", sample=samples),
+        multiqc = directory("multiqc_report")
+```  
+
+:::
+
+</details>
+::::
+
+
+Finally, lets test if it all works. 
+
+```  bash
+snakemake -j 2 -F
+```
+
+For more in depth training on Snakemake, take a look at [carpentry](https://carpentries-incubator.github.io/snakemake-novice-bioinformatics/)
+
+
+
+:::: challenge
+<h2><i class="fas fa-pencil-alt"></i> Challenge:</h2>
+
+Take any of the workflows we worked through previously and make it into a Snakemake workflow. 
+
+:::

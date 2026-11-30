@@ -8,10 +8,20 @@ title: "Building Bioinformatics Pipelines"
 
 Bash is great for creating easy workflows and scripts. One of the downsides of Bash is, if any command fails to run, we have to run from the beginning every command again. As a solution, there are several methods available that can create workflows that are robust, reuseable and shareable in a clear and easy way. For flexible workflow creation, the most famous methods are [NextFlow](https://www.nextflow.io/) and [Snakemake](https://snakemake.readthedocs.io/en/stable/).
 
-During one of our previous workshops, we downloaded sequencing data that we will use again today. To make sure the data is available for everyone, please copy or download the files.
+During one of our previous workshops, we downloaded sequencing data that we will use again today. To make sure the data is available for everyone, please link the data to your home folder.
 
 ``` bash
-cp DATA
+mkdir data
+
+ln -s /library/training/ASD/05_BBP/data/* data/
+```
+
+Or if you are not working on the DRP server.   
+
+``` bash
+## No need to run this if working on the DRP-HCB bioinformatics server
+wget https://bifx-core3.bio.ed.ac.uk/training/ASD/BBP.tar.gz
+tar -xzvf BBP.tar.gz
 ```
 
 To start working with Snakemake, we will take a look at a simple command that counts the number of sequences within a zipped fastq file. This might not be the most exciting command, but a good place to start. To run it for a single sample, run the following command.
@@ -340,19 +350,18 @@ So far, we have only looked at independent rules. The power of Snakemake is that
 multiqc -o multiqc_report data
 ```
 
-Our input for MultiQC is all the FastQC results, the output of the command is a folder. Both of these make things complicated in the creation of the rule. We used `expand` previously in the rule `all`, we can use it again for the input definition of the rule. In some cases it might be better to define the output as a file within the output folder, especially if we need the output in another linked rule. If the output is unrelated to any of the following rules, we can use `directory` to define the output. The rule would be as followed. 
-
+Our input for MultiQC is all the FastQC results, the output of the command is a folder. Both of these make things complicated in the creation of the rule. We used `expand` previously in the rule `all`, we can use it again for the input definition of the rule. It is better to define the output as a file within the output folder, especially if we need the output in another linked rule. Therefore lets check which files are generated and create the rule. 
 
 ``` bash
 # New generic read counter
 rule multiqcrun:
     input:  expand("data/{sample}_fastqc.zip", sample=samples)
-    output: directory("multiqc_report")
+    output: "multiqc_report/multiqc_report.html"
     shell:
         "multiqc -o multiqc_report {input}"
 ```  
 
-To define this as the expected output, we can remove the fastqc results from the `all` rule, as they will be needed for the MultiQC. 
+To define this as the expected output of the workflow, we can remove the fastqc results from the `all` rule.
 
 :::: challenge
 <h2><i class="fas fa-pencil-alt"></i> Challenge:</h2>
@@ -366,14 +375,14 @@ Change the rule `all` to expected the multiqc output.
 ::: solution
 <h2><i class="far fa-eye"></i> Solution:</h2>
 
-We can use `directory` in the rule `all`.
+We can remove the fastqc result and exchange it for the multiqc report. 
 
 ``` bash
 # One rule to rule the output
 rule all:
     input:  
         counts = expand("{sample}.fastq.count", sample=samples),
-        multiqc = directory("multiqc_report")
+        multiqc = "multiqc_report/multiqc_report.html"
 ```  
 
 :::

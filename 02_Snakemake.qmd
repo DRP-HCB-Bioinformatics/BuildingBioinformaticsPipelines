@@ -8,12 +8,77 @@ title: "Building Bioinformatics Pipelines"
 
 Bash is great for creating easy workflows and scripts. One of the downsides of Bash is, if any command fails to run, we have to run from the beginning every command again. As a solution, there are several methods available that can create workflows that are robust, reuseable and shareable in a clear and easy way. For flexible workflow creation, the most famous methods are [NextFlow](https://www.nextflow.io/) and [Snakemake](https://snakemake.readthedocs.io/en/stable/).
 
-During one of our previous workshops, we downloaded sequencing data that we will use again today. To make sure the data is available for everyone, please link the data to your home folder.
+## Connecting to the Server
+
+Today, we will connect to one of the DRP servers.
+
+To access the server, you will need to use the Terminal application on your local machine. Windows, Mac and Linux computers all have a built in Terminal application. There are also many [third party Terminal applications](https://github.com/cdleon/awesome-terminals) if you desire a more stylish or interactive setup.
 
 ``` bash
-mkdir data
+ssh <UUN>@bifx-core1.bio.ed.ac.uk
+```
+You might be asked if you trust the server, make sure to answer yes. Once you've entered your password you should connect to the server and see something like the following:
 
-ln -s /library/training/ASD/05_BBP/data/* data/
+``` bash
+Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-117-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+################################################################################
+THIS DEVICE IS PART OF A PRIVATE NETWORK.
+
+Unauthorised access or use of this equipment is prohibited 
+and constitutes an offence under the Computer Misuse Act 1990.
+If you are not authorised to use this system, terminate this 
+session now.
+
+All activity on this system is monitored and recorded.
+
+Please direct any queries to IS.Helpline@ed.ac.uk.
+
+################################################################################
+<UUN>@bifx-core1:~$
+```
+This prompt shows that you are logged in to the bifx-core1 bioinformatics server, and that you are in your home directory (which is referred to using the ~ character on Linux systems).
+
+Please see our [website](https://drp-hcb-bioinformatics.github.io/DRP-HCB-Bioinformatics/user_policy.html) for more specific instructions on using the DRP-HCB bioinformatics servers.
+
+### Set up a web directory
+
+During this workshop, we will generate visual outputs that are best viewed in a web browser. Accounts on the DRP-HCB bioinformatics servers have access to a web server to allow you to view your files online.
+
+If you don't have access to a web server, you can still view the files on your local machine by downloading them using [FileZilla](https://filezilla-project.org/) or another file transfer program.
+
+Create a `public_html` directory in your home. This will allow you to view files directly on the web.
+
+``` bash
+cd
+mkdir ~/public_html
+``` 
+Running `cd` insures you are in your home space (although you should be there already).
+
+You should now be able to access files through 
+`https://bifx-core3.bio.ed.ac.uk/~UUN` replacing the UUN with your own UUN.
+
+**Note:** This is open to the public, so do not use this directory to store any private or sensitive information. You should NOT make your entire home folder visible via public_html.
+
+### Set up a workshop directory
+
+During one of our previous workshops, we downloaded sequencing data that we will use again today. We have subsampled the data to make sure commands do not take a long time to run. To make sure the data is available for everyone, please copy the data to your home folder. This is the folder we will use to create a Snakemake pipeline.
+
+``` bash
+cp -R /library/training/ASD/05_BBP/ ~/
+```
+
+To be able to easily see any of the results through your `public_html` directory, create a symbolic link to the workshop directory inside the folder. 
+
+``` bash
+cd ~/public_html
+
+ln -s ~/05_BBP . 
+
+cd ~/05_BBP 
 ```
 
 Or if you are not working on the DRP server.   
@@ -27,7 +92,7 @@ tar -xzvf BBP.tar.gz
 To start working with Snakemake, we will take a look at a simple command that counts the number of sequences within a zipped fastq file. This might not be the most exciting command, but a good place to start. To run it for a single sample, run the following command.
 
 ``` bash
-echo $(zcat data/SRR15372747_1.fastq.gz | wc -l) / 4  |bc > SRR15372747_1.fastq.count
+echo $(zcat data/SRR15372747_ss_1.fastq.gz | wc -l) / 4  |bc > SRR15372747_ss_1.fastq.count
 ```
 
 :::: challenge
@@ -42,7 +107,7 @@ What file is generated at the end of this command? What is inside the file?
 ::: solution
 <h2><i class="far fa-eye"></i> Solution:</h2>
 
-The command generates the `SRR15372747_1.fastq.count` file which contains the number of reads found in `SRR15372747_1.fastq.gz`.
+The command generates the `SRR15372747_ss_1.fastq.count` file which contains the number of reads found in `SRR15372747_ss_1.fastq.gz`.
 
 :::
 </details>
@@ -72,12 +137,12 @@ The first rule is flexible, but for ease of use for now we will create a workflo
 Snakemake works with chunks of code that are called rules. These rules are commands that are part of the workflow. Each rule needs a definition of what is the input we need, what is the output we expect, and what happens within the rule. Each rule also has a name, often a description of what is being done within the rule. Lets look at the following rule. This is the example of a rule of the command we looked at before (the command which counts the number of sequences in a zipped fastq file).
 
 ``` bash
-# New generic read counter
-rule countreads:
-    input:  "data/SRR15372746_1.fastq.gz"
-    output: "SRR15372746_1.fastq.count"
-    shell:
-        "echo $(zcat {input} | wc -l) / 4  |bc > {output}"
+    # New generic read counter
+    rule countreads:
+        input:  "data/SRR15372746_ss_1.fastq.gz"
+        output: "SRR15372746_ss_1.fastq.count"
+        shell:
+            "echo $(zcat {input} | wc -l) / 4  |bc > {output}"
 ```
 
 This rule named `countreads` is not very flexible, the names of the files are set within the rule, meaning the rule will only work for a single file. What we generally want is rules that will work on more than just one sample. For that, we need to write rules that are generic. Snakemake uses things called **wildcards** and **placeholders** to create flexible rules. The generic version of the rule above using these **wildcards** and **placeholders** is shown below.
@@ -106,15 +171,15 @@ In this rule, `{sample}` is a wildcard. A wildcard can contain any name that can
 Save this rule into a file, make sure the file named `Snakefile`. We can use `nano` to do this on the server. Once saved into a file, lets take a look and see what happens when we run this rule. 
 
 ```  bash
-snakemake -j 1 -p SRR15372746_1.fastq.count
+snakemake -j 1 SRR15372746_ss_1.fastq.count
 ```
 
-In this command the `-j` indicates how many cores can be used and `-p` indicates which file we want to be generated as output. 
+In this command the `-j` indicates how many cores can be used. 
 
 :::: challenge
 <h2><i class="fas fa-pencil-alt"></i> Challenge:</h2>
 
-Run the snakemake file so that it counts the number of reads in SRR15372746_2.fastq.gz.
+Run the snakemake file so that it counts the number of reads in SRR15372746_ss_2.fastq.gz.
 
 <details>
 
@@ -123,10 +188,10 @@ Run the snakemake file so that it counts the number of reads in SRR15372746_2.fa
 ::: solution
 <h2><i class="far fa-eye"></i> Solution:</h2>
 
-To count the number of sequences in SRR15372746_2.fastq.gz, we need to replace the output in the command. 
+To count the number of sequences in SRR15372746_ss_2.fastq.gz, we need to replace the output in the command. 
 
 ```  bash
-snakemake -j 1 -p SRR15372746_2.fastq.count
+snakemake -j 1 SRR15372746_ss_2.fastq.count
 ```
 :::
 
@@ -137,7 +202,7 @@ Eventhough we did not define exactly which files we want within the Snakefile, S
 However, having to run the command for each of our files is not ideal. Luckily for us, in Snakemake (like in Python), we can define arrays. To add an array to the top of Snakemake, we can add the following to our file. 
 
 ```  bash
-samples = ["SRR15372746_1", "SRR15372746_2", "SRR15372747_1", "SRR15372747_2", "SRR15372748_1", "SRR15372748_2", "SRR15372749_1", "SRR15372749_2", "SRR15372750_1", "SRR15372750_2", "SRR15372751_1", "SRR15372751_2""]
+samples = ["SRR15372746_ss_1", "SRR15372746_ss_2", "SRR15372747_ss_1", "SRR15372747_ss_2", "SRR15372748_ss_1", "SRR15372748_ss_2", "SRR15372749_ss_1", "SRR15372749_ss_2", "SRR15372750_ss_1", "SRR15372750_ss_2", "SRR15372751_ss_1", "SRR15372751_ss_2"]
 ```
 
 In itself, this will not do anything if we were to run it now. To run the count command for each one of our inputs,  we can write a rule at the top that defines what outputs we want from the script itself. This rule is called `all`. One rule to rule it all.
@@ -212,7 +277,7 @@ snakemake -j 1
 Snakemake tells us that all the files are already created. This is one of the powers of Snakemake, it checks whether expected output already exists, and if they exists, Snakemake will not rerun rules. However if we make changes in the input...
 
 ```  bash
-touch data/SRR15372746_1.fastq.gz
+touch data/SRR15372746_ss_1.fastq.gz
 ```
 
 And run Snakemake... 
@@ -230,7 +295,7 @@ snakemake -j 1 -F
 Currently, we only have a single rule within our Snakemake script, however we can add multiple rules. Previously for our fastq files, we ran FastQC and MultiQC. Lets add these to our workflow. For each rule, we need to know the input, the output and the command we want to run. We will test the command first on the command line to check what the command is and which files are generated. 
 
 ```  bash
-fastqc data/SRR15372746_1.fastq.gz
+fastqc data/SRR15372746_ss_1.fastq.gz
 ```
 
 The command has an input, however on the command file the output is not defined. By default, FastQC will generate a file in the same folder as the input file. 
@@ -239,7 +304,7 @@ The command has an input, however on the command file the output is not defined.
 ls data
 ```
 
-The output files from FastQC are `SRR15372746_1_fastqc.html` and `SRR15372746_1_fastqc.zip`. Two output files makes things interesting, since we only defined single inputs or outputs in our rules so far. Snakemake rule can have multiple outputs or inputs defined. Each input or output will have its own name added to the definition. In this case, the output could be the following. 
+The output files from FastQC are `SRR15372746_ss_1_fastqc.html` and `SRR15372746_ss_1_fastqc.zip`. Two output files makes things interesting, since we only defined single inputs or outputs in our rules so far. Snakemake rule can have multiple outputs or inputs defined. Each input or output will have its own name added to the definition. In this case, the output could be the following. 
 
 ```  bash
 output:
@@ -316,10 +381,11 @@ Snakemake should now be running two commands at the same time. Another one of Sn
 
 Snakemake can run multiple jobs at the same time, using a set number of threads that it can work on. Some of the commands used in bioinformatics can also use multiple threads to work with. FastQC is an example of a tool that can work on multiple threads at the same time. Using the `-t` option within FastQC makes it so we can set the number of threads used. 
 
-```  bash
-fastqc -t 2 data/SRR15372746_1.fastq.gz
-```
+***Note**: Since you are working on a shared server, the max amount of threads to set generally on this server is 10. For now, we will set it to maximum 2.*
 
+```  bash
+fastqc -t 2 data/SRR15372746_ss_1.fastq.gz
+```
 We can add this to Snakemake as well. To make sure that Snakemake can distribute jobs well and allow commands to use multiple threads, we can set the number of threads for each of the rules. For the FastQC that would look as followed.
 
 ``` bash
@@ -336,11 +402,14 @@ rule fastqcrun:
 
 Here again we use a placeholder in the command named `threads`. We can set the optimal number of threads for each rule and then when running Snakemake we can set the number of threads we have. Even if the number of threads we have available is lower than the optimal set for a rule, snakemake will figure out how to distribute the threads. 
 
+An easy way to check how many threads are used for each rule is to use Snakemake's dry-run option (-n). This displays the commands that would be executed, along with the number of threads assigned to each of the commands, without actually running them.
+Dry-runs are especially useful when setting up large workflows, as they allow us to check which commands will be executed and verify that all the rules and dependencies are correctly connected before running the workflow.
+
 ```  bash
-snakemake -j 2 -F
+snakemake -j 2 -F -n 
 ```
 
-In this case, it will use 2 threads for each command, running only a single command at a time. 
+In this case, it will use 2 threads for each command, running only a single command at a time. Play around with the number of threads and see what happens. 
 
 ### Linking Rules
 
@@ -353,7 +422,7 @@ multiqc -o multiqc_report data
 Our input for MultiQC is all the FastQC results, the output of the command is a folder. Both of these make things complicated in the creation of the rule. We used `expand` previously in the rule `all`, we can use it again for the input definition of the rule. It is better to define the output as a file within the output folder, especially if we need the output in another linked rule. Therefore lets check which files are generated and create the rule. 
 
 ``` bash
-# New generic read counter
+# Create multiqc report from fastqc reports
 rule multiqcrun:
     input:  expand("data/{sample}_fastqc.zip", sample=samples)
     output: "multiqc_report/multiqc_report.html"
@@ -397,7 +466,7 @@ Finally, lets test if it all works.
 snakemake -j 2 -F
 ```
 
-For more in depth training on Snakemake, take a look at [carpentry](https://carpentries-incubator.github.io/snakemake-novice-bioinformatics/)
+For more information about Snakemake and help getting started, take a look at the [Snakemake tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html). There is also a more in depth training on Snakemake available on [carpentry](https://carpentries-incubator.github.io/snakemake-novice-bioinformatics/)
 
 
 

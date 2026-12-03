@@ -1,0 +1,29 @@
+---
+title: "Building Bioinformatics Pipelines"
+---
+
+```{=html}
+<script src="https://kit.fontawesome.com/ece750edd7.js" crossorigin="anonymous"></script>
+```
+
+We looked at Bash scripting and Snakemake pipeline creation, and the question might be, what should I use? Both methods have their pros and cons.
+
++---------------+---------------------------------------------------------------------------+---------------------------------------------------------------+
+|               | Pros                                                                      | Cons                                                          |
++===============+===========================================================================+===============================================================+
+| **Bash**      | - Easy to learn                                                           | - Adjusting to new datasets or computer/server can be complex |
+|               |                                                                           |                                                               |
+|               | - Lightweight, no additional software is needed to create a script        | - Adjustments of resources is more manual                     |
+|               |                                                                           |                                                               |
+|               | - Widely available, any server will be able to run a bash script          | - Has to rerun all steps if it fails                          |
++---------------+---------------------------------------------------------------------------+---------------------------------------------------------------+
+| **Snakemake** | - Analysis is easy to reproduce                                           | - Takes time to learn                                         |
+|               |                                                                           |                                                               |
+|               | - Resources can be easily managed and adjusted based on what is available | - Initial setup will take longer                              |
+|               |                                                                           |                                                               |
+|               | - Can run rules in parallel very easily                                   | - Debugging can be complex                                    |
+|               |                                                                           |                                                               |
+|               | - Easy to use on a new dataset                                            | - Can create a lot of overhead for small projects             |
++---------------+---------------------------------------------------------------------------+---------------------------------------------------------------+
+
+For small projects that need quick results, bash will be the best and easiest choice. For larger projects or pipelines we expect to run more often, learning Snakemake might be an essential step to make your life easier in the long run.

@@ -12,7 +12,8 @@ website:
         text: Bash
       - href: 02_Snakemake.qmd
         text: Snakemake
-      
+      - href: 03_Summary.qmd
+        text: Summary      
        
 format:
   html:

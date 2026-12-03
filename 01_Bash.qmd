@@ -1,0 +1,273 @@
+---
+title: "Bash Scripting"
+---
+
+```{=html}
+<script src="https://kit.fontawesome.com/ece750edd7.js" crossorigin="anonymous"></script>
+```
+
+In previous sessions we were running tools on the command line interactively, this is fine for quick tasks but in order to analyse data more efficiently and create *reproducible* workflows we can use scripting. In this section we will look at basic bash shell scripting.
+
+
+## Shell Script
+
+In simple terms a shell script is a txt file containing commands which are run one after the other from top to bottom.
+
+Take this simple echo command that prints a hello message
+``` bash
+echo Hello
+```
+
+If we put this into a script file (ending '.sh') we have our first script, here we use echo to print the echo command and its message to our script
+``` bash
+echo 'echo Hello' > my_script.sh
+```
+
+This can be run with;
+
+``` bash
+bash my_script.sh 
+#or 
+sh my_script.sh
+```
+
+
+:::: challenge
+<h2><i class="fas fa-pencil-alt"></i> Challenge:</h2>
+
+Edit your script with a custom message and to print today's date
+
+Remember we can append a file with '>>'
+<details>
+
+<summary>Solution</summary>
+
+::: solution
+<h2><i class="far fa-eye"></i> Solution:</h2>
+
+echo 'echo The date is' >> my_script.sh 
+
+echo date >> my_script.sh 
+
+:::
+
+</details>
+::::
+
+Your script should now contain multiple lines which are run in order, as complexity grows its easier to use a text editor to create or edit scripts.
+
+
+## Text Editors
+
+Several command line text editors exist for creating and editing files.
+
+- Highly customisable and extensible:
+  - [emacs](https://www.gnu.org/software/emacs/): 
+  - [vim](https://www.vim.org/): 
+- Beginner friendly:
+  - [nano](https://www.nano-editor.org/): 
+
+Today we will briefly look at `nano`, which is simple to use and installed on all Linux distributions. Nano is specifically designed for editing plain text files, the staple input/output format used by most command line tools.
+
+Command line text editors are not designed to take the place of feature rich graphical word processors for creating highly formatted documents (Microsoft Word, Google Docs etc). Instead, they are fast and versatile editors for command line programming.
+
+To open your script in `nano` use;
+
+``` bash
+nano my_script.sh
+```
+
+Try typing some text into your editor, maybe add some comments beginning with '#', these will not be run by shell.
+
+Specific nano options are shown at the bottom (run by holding CTRL + your chosen option).
+
+To exit and save your file use `CTRL+X`, it will then prompt you with:
+
+Save modified buffer? Yes/No
+
+And to confirm your file name: 
+
+File Name to Write: my_script.sh  
+
+If the file has not been edited it will simply close.
+
+
+
+Optionally, to make your script **executable**;
+
+Add this shebang line to the start of the script with a text editor
+
+#!/bin/bash
+
+Use the 'chmod' command to make the script eXecutable for All users.
+
+``` bash
+chmod a+x my_script.sh
+``` 
+
+You can confirm the permissions with 'ls -l', note it should also change colour.
+
+This can then be run by just referencing the script with its path; 
+
+``` bash
+./my_script.sh
+``` 
+
+
+## Handling Samples
+
+We have seen how to run multiple commands within in a single script, next we will look at how to run multiple samples through the same script simultaneously.
+
+The [xargs](https://www.man7.org/linux/man-pages/man1/xargs.1.html) utility is ideal for passing multiple arguments to a script.
+
+Also see [parallel](https://www.gnu.org/software/parallel/) for more complex tasks.
+
+
+Here, the first section echos some fruits and pipes that into xargs which passes 1 item (defined by -n 1) at a time and appends it to the final echo command by default;
+
+``` bash
+echo "apple banana cherry" | xargs -n 1 echo "Fruit:"
+``` 
+
+## ChIP-Seq example
+
+Using the FASTQ data from the ChIP-Seq workshop we can repeat the [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) steps, first lets create a symbolic link to those FASTQ files and store them in a new 'fastq' directory.
+
+``` bash
+# do you need to create a new workshop dir?
+mkdir fastq
+ln -s /library/training/ASD/03_HTSDAC/data/*fastq.gz fastq/.
+``` 
+
+This passes the filename and path one by one to the FastQC tool
+``` bash
+ls fastq/*.fastq.gz | xargs -n 1 fastqc
+``` 
+
+You might remember we had ran FastQC previously with a wildcard to run all samples, the previous command passes explicit names but FastQC is still only running one sample at a time.
+
+``` bash
+# fastqc fastq/*fastq.gz
+``` 
+
+Adding the '-P' processes argument means we can run all three samples as simultaneous processes
+
+``` bash
+ls fastq/*.fastq.gz | xargs -n 1 -P 3 fastqc
+``` 
+
+
+We can also read the contents of a file and pass that into xargs, first lets create a samples text file, here we are stripping the '.fastq.gz' from the filenames using the basename command;
+
+``` bash
+ls fastq/ | xargs -n 1 basename -s .fastq.gz > samples.txt
+``` 
+
+Confirm samples.txt contains only our sample names, this allows us to reuse the sample name for different input and output formats.
+
+``` bash
+cat samples.txt
+``` 
+
+Here we are now passing the contents of our samples.txt, since appending just a sample name to the end means Fastqc won't work, we need to use placeholders to include the full filename with (replace) -I {} and inserting {} where we want the name to appear, note we don't need to specify -n 1 here;
+
+``` bash
+cat samples.txt | xargs -P 3 -I {} fastqc fastq/{}.fastq.gz
+``` 
+
+
+We will next look at running a script using xargs, lets create a script to run FastQC and print some additional progress.
+
+``` bash
+nano run_quality_control.sh
+``` 
+
+Note, within a bash script the standard placeholder is $1
+
+Add these lines to your new script;
+
+echo "Running FastQC on $1"
+
+fastqc fastq/$1.fastq.gz
+
+echo "done"
+
+
+We can now run our new *script* using xargs
+
+``` bash
+cat samples.txt | xargs -n 1 -P 3 sh run_quality_control.sh
+``` 
+
+Note if we wanted to run MultiQC it would be best to do this outwidth our script, otherwise it would attempt to run this multiple times!
+Generally its best to create any directories and prepare data/references before running the script and make sure any paths are correctly defined within the script. This iterative script can additionally be launched from another script that sets everything up, ideally all steps in your wowkrflow should be documented. Finally running a script with [nohup](https://www.man7.org/linux/man-pages/man1/nohup.1.html) and logging all outputs is recommended.
+
+
+:::: challenge
+<h2><i class="fas fa-pencil-alt"></i> Challenge:</h2>
+
+Add the next Quality control step to your script, trimming with Trim Galore.
+
+The previous command was;
+
+trim_galore --cores 4 --fastqc -q 20 --length 20 --stringency 3 CTCF_Rep1.fastq.gz CTCF_Rep2.fastq.gz Input_Control.fastq.gz
+  
+Hints;
+
+This was run inside the fastq directory (think about your inputs AND outputs)
+
+It was listing and running all samples one after the other
+
+How many cores will actually be used?
+
+<details>
+
+<summary>Solution</summary>
+
+::: solution
+<h2><i class="far fa-eye"></i> Solution:</h2>
+
+Open your existing script;
+
+nano run_quality_control.sh
+
+Add this line;
+
+trim_galore --cores 2 --fastqc -q 20 --length 20 --stringency 3 fastq/$1.fastq.gz -o fastq/
+
+Note, I've reduced cores as this will actually use 3x that (assuming running script xargs -P3)
+
+fastq/ path was added to the file name as we are running the script above that directory
+
+output directory has been specified with -o 
+
+Re-run with;
+
+cat samples.txt | xargs -n 1 -P 3 sh run_quality_control.sh
+
+Note this will re-run everything in the script regardless of what we previously ran.
+
+:::
+
+</details>
+::::
+
+These simple examples have demonstrated the power of using scripts, especially with a tool like xargs. It also has shown that the behavior of specific tools needs to be considered when running within a script, as complexity grows so does the chance for redundancy and difficulty in tracking progress/handling errors.
+
+
+<!--
+For reference a complete data processing script would look something like [this](LINK).
+
+next exercise show script with some errors that will fail, advanced exercise to fix it
+use to demonstrate limitations of bash script?
+
+-->
+
+:::: key-points
+<h2><i class="fas fa-pencil-alt"></i> Key points:</h2>
+
+- Scripts are key to reproducibility 
+- Xargs handles multiple samples
+- Placeholders ({} / $1) reference samples
+
+::::

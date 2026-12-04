@@ -187,7 +187,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#shell-script" id="toc-shell-script" class="nav-link active" data-scroll-target="#shell-script">Shell Script</a></li>
+  <li><a href="#connecting-to-the-server" id="toc-connecting-to-the-server" class="nav-link active" data-scroll-target="#connecting-to-the-server">Connecting to the Server</a>
+  <ul class="collapse">
+  <li><a href="#set-up-a-web-directory" id="toc-set-up-a-web-directory" class="nav-link" data-scroll-target="#set-up-a-web-directory">Set up a web directory</a></li>
+  <li><a href="#set-up-a-workshop-directory" id="toc-set-up-a-workshop-directory" class="nav-link" data-scroll-target="#set-up-a-workshop-directory">Set up a workshop directory</a></li>
+  </ul></li>
+  <li><a href="#shell-script" id="toc-shell-script" class="nav-link" data-scroll-target="#shell-script">Shell Script</a></li>
   <li><a href="#text-editors" id="toc-text-editors" class="nav-link" data-scroll-target="#text-editors">Text Editors</a></li>
   <li><a href="#handling-samples" id="toc-handling-samples" class="nav-link" data-scroll-target="#handling-samples">Handling Samples</a></li>
   <li><a href="#chip-seq-example" id="toc-chip-seq-example" class="nav-link" data-scroll-target="#chip-seq-example">ChIP-Seq example</a></li>
@@ -218,17 +223,74 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <script src="https://kit.fontawesome.com/ece750edd7.js" crossorigin="anonymous"></script>
 <p>In previous sessions we were running tools on the command line interactively, this is fine for quick tasks but in order to analyse data more efficiently and create <em>reproducible</em> workflows we can use scripting. In this section we will look at basic bash shell scripting.</p>
+<section id="connecting-to-the-server" class="level2">
+<h2 class="anchored" data-anchor-id="connecting-to-the-server">Connecting to the Server</h2>
+<p>To access the server, you will need to use the Terminal application on your local machine. Windows, Mac and Linux computers all have a built in Terminal application. There are also many <a href="https://github.com/cdleon/awesome-terminals">third party Terminal applications</a> if you desire a more stylish or interactive setup.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="op">&lt;</span>UUN<span class="op">&gt;</span>@bifx-core1.bio.ed.ac.uk</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You might be asked if you trust the server, make sure to answer yes. Once you’ve entered your password you should connect to the server and see something like the following:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Welcome</span> to Ubuntu 24.04.4 LTS <span class="er">(</span><span class="ex">GNU/Linux</span> 6.8.0-117-generic x86_64<span class="kw">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Documentation:  https://help.ubuntu.com</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Management:     https://landscape.canonical.com</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Support:        https://ubuntu.com/pro</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">################################################################################</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">THIS</span> DEVICE IS PART OF A PRIVATE NETWORK.</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">Unauthorised</span> access or use of this equipment is prohibited </span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ex">and</span> constitutes an offence under the Computer Misuse Act 1990.</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">If</span> you are not authorised to use this system, terminate this </span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ex">session</span> now.</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ex">All</span> activity on this system is monitored and recorded.</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="ex">Please</span> direct any queries to IS.Helpline@ed.ac.uk.</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">################################################################################</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>UUN<span class="op">&gt;</span>@bifx-core1:~$</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This prompt shows that you are logged in to the bifx-core1 bioinformatics server, and that you are in your home directory (which is referred to using the ~ character on Linux systems).</p>
+<p>Please see our <a href="https://drp-hcb-bioinformatics.github.io/DRP-HCB-Bioinformatics/user_policy.html">website</a> for more specific instructions on using the DRP-HCB bioinformatics servers.</p>
+<section id="set-up-a-web-directory" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-a-web-directory">Set up a web directory</h3>
+<p>During this workshop, we will generate visual outputs that are best viewed in a web browser. Accounts on the DRP-HCB bioinformatics servers have access to a web server to allow you to view your files online.</p>
+<p>If you don’t have access to a web server, you can still view the files on your local machine by downloading them using <a href="https://filezilla-project.org/">FileZilla</a> or another file transfer program.</p>
+<p>Create a <code>public_html</code> directory in your home. This will allow you to view files directly on the web.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> ~/public_html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Running <code>cd</code> insures you are in your home space (although you should be there already).</p>
+<p>You should now be able to access files through <code>https://bifx-core3.bio.ed.ac.uk/~UUN</code> replacing the UUN with your own UUN.</p>
+<p><strong>Note:</strong> This is open to the public, so do not use this directory to store any private or sensitive information. You should NOT make your entire home folder visible via public_html.</p>
+</section>
+<section id="set-up-a-workshop-directory" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-a-workshop-directory">Set up a workshop directory</h3>
+<p>During one of our previous workshops, we downloaded sequencing data that we will use again today. We have subsampled the data to make sure commands do not take a long time to run. To make sure the data is available for everyone, please copy the data to your home folder. This is the folder we will use to create a Snakemake pipeline.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-R</span> /library/training/ASD/05_BBP/ ~/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To be able to easily see any of the results through your <code>public_html</code> directory, create a symbolic link to the workshop directory inside the folder.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/public_html</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> ~/05_BBP . </span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/05_BBP </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or if you are not working on the DRP server.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">## No need to run this if working on the DRP-HCB bioinformatics server</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://bifx-core3.bio.ed.ac.uk/training/ASD/BBP.tar.gz</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzvf</span> BBP.tar.gz</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> 05_BBP</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
 <section id="shell-script" class="level2">
 <h2 class="anchored" data-anchor-id="shell-script">Shell Script</h2>
 <p>In simple terms a shell script is a txt file containing commands which are run one after the other from top to bottom.</p>
 <p>Take this simple echo command that prints a hello message</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> Hello</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> Hello</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If we put this into a script file (ending ‘.sh’) we have our first script, here we use echo to print the echo command and its message to our script</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'echo Hello'</span> <span class="op">&gt;</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'echo Hello'</span> <span class="op">&gt;</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This can be run with;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> my_script.sh </span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#or </span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sh</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> my_script.sh </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#or </span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sh</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="challenge">
 <h2 class="anchored">
 <i class="fas fa-pencil-alt"></i> Challenge:
@@ -268,7 +330,7 @@ Solution
 <p>Today we will briefly look at <code>nano</code>, which is simple to use and installed on all Linux distributions. Nano is specifically designed for editing plain text files, the staple input/output format used by most command line tools.</p>
 <p>Command line text editors are not designed to take the place of feature rich graphical word processors for creating highly formatted documents (Microsoft Word, Google Docs etc). Instead, they are fast and versatile editors for command line programming.</p>
 <p>To open your script in <code>nano</code> use;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Try typing some text into your editor, maybe add some comments beginning with ‘#’, these will not be run by shell.</p>
 <p>Specific nano options are shown at the bottom (run by holding CTRL + your chosen option).</p>
 <p>To exit and save your file use <code>CTRL+X</code>, it will then prompt you with:</p>
@@ -280,10 +342,10 @@ Solution
 <p>Add this shebang line to the start of the script with a text editor</p>
 <p>#!/bin/bash</p>
 <p>Use the ‘chmod’ command to make the script eXecutable for All users.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> a+x my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> a+x my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can confirm the permissions with ‘ls -l’, note it should also change colour.</p>
 <p>This can then be run by just referencing the script with its path;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./my_script.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./my_script.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="handling-samples" class="level2">
 <h2 class="anchored" data-anchor-id="handling-samples">Handling Samples</h2>
@@ -291,35 +353,33 @@ Solution
 <p>The <a href="https://www.man7.org/linux/man-pages/man1/xargs.1.html">xargs</a> utility is ideal for passing multiple arguments to a script.</p>
 <p>Also see <a href="https://www.gnu.org/software/parallel/">parallel</a> for more complex tasks.</p>
 <p>Here, the first section echos some fruits and pipes that into xargs which passes 1 item (defined by -n 1) at a time and appends it to the final echo command by default;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"apple banana cherry"</span> <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 echo <span class="st">"Fruit:"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"apple banana cherry"</span> <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 echo <span class="st">"Fruit:"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="chip-seq-example" class="level2">
 <h2 class="anchored" data-anchor-id="chip-seq-example">ChIP-Seq example</h2>
-<p>Using the FASTQ data from the ChIP-Seq workshop we can repeat the <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/">FastQC</a> steps, first lets create a symbolic link to those FASTQ files and store them in a new ‘fastq’ directory.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># do you need to create a new workshop dir?</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> fastq</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> /library/training/ASD/03_HTSDAC/data/<span class="pp">*</span>fastq.gz fastq/.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Using the FASTQ data from the ChIP-Seq workshop we can repeat the <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/">FastQC</a> steps, the files can be found in the fastq folder.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This passes the filename and path one by one to the FastQC tool</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/<span class="pp">*</span>.fastq.gz <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 fastqc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/<span class="pp">*</span>.fastq.gz <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 fastqc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You might remember we had ran FastQC previously with a wildcard to run all samples, the previous command passes explicit names but FastQC is still only running one sample at a time.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fastqc fastq/*fastq.gz</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fastqc fastq/*fastq.gz</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Adding the ‘-P’ processes argument means we can run all three samples as simultaneous processes</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/<span class="pp">*</span>.fastq.gz <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 <span class="at">-P</span> 3 fastqc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/<span class="pp">*</span>.fastq.gz <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 <span class="at">-P</span> 3 fastqc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>We can also read the contents of a file and pass that into xargs, first lets create a samples text file, here we are stripping the ‘.fastq.gz’ from the filenames using the basename command;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/ <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 basename <span class="at">-s</span> .fastq.gz <span class="op">&gt;</span> samples.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/ <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 basename <span class="at">-s</span> .fastq.gz <span class="op">&gt;</span> samples.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Confirm samples.txt contains only our sample names, this allows us to reuse the sample name for different input and output formats.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Here we are now passing the contents of our samples.txt, since appending just a sample name to the end means Fastqc won’t work, we need to use placeholders to include the full filename with (replace) -I {} and inserting {} where we want the name to appear, note we don’t need to specify -n 1 here;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-P</span> 3 <span class="at">-I</span> {} fastqc fastq/{}.fastq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-P</span> 3 <span class="at">-I</span> {} fastqc fastq/{}.fastq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>We will next look at running a script using xargs, lets create a script to run FastQC and print some additional progress.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> run_quality_control.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> run_quality_control.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Note, within a bash script the standard placeholder is $1</p>
 <p>Add these lines to your new script;</p>
 <p>echo “Running FastQC on $1”</p>
 <p>fastqc fastq/$1.fastq.gz</p>
 <p>echo “done”</p>
 <p>We can now run our new <em>script</em> using xargs</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 <span class="at">-P</span> 3 sh run_quality_control.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 <span class="at">-P</span> 3 sh run_quality_control.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Note if we wanted to run MultiQC it would be best to do this outwidth our script, otherwise it would attempt to run this multiple times! Generally its best to create any directories and prepare data/references before running the script and make sure any paths are correctly defined within the script. This iterative script can additionally be launched from another script that sets everything up, ideally all steps in your wowkrflow should be documented. Finally running a script with <a href="https://www.man7.org/linux/man-pages/man1/nohup.1.html">nohup</a> and logging all outputs is recommended.</p>
 <div class="challenge">
 <h2 class="anchored">

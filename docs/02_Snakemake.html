@@ -187,12 +187,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#connecting-to-the-server" id="toc-connecting-to-the-server" class="nav-link active" data-scroll-target="#connecting-to-the-server">Connecting to the Server</a>
-  <ul class="collapse">
-  <li><a href="#set-up-a-web-directory" id="toc-set-up-a-web-directory" class="nav-link" data-scroll-target="#set-up-a-web-directory">Set up a web directory</a></li>
-  <li><a href="#set-up-a-workshop-directory" id="toc-set-up-a-workshop-directory" class="nav-link" data-scroll-target="#set-up-a-workshop-directory">Set up a workshop directory</a></li>
-  </ul></li>
-  <li><a href="#snakemake" id="toc-snakemake" class="nav-link" data-scroll-target="#snakemake">Snakemake</a>
+  <li><a href="#snakemake" id="toc-snakemake" class="nav-link active" data-scroll-target="#snakemake">Snakemake</a>
   <ul class="collapse">
   <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules">Rules</a></li>
   <li><a href="#threads" id="toc-threads" class="nav-link" data-scroll-target="#threads">Threads</a></li>
@@ -225,62 +220,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <script src="https://kit.fontawesome.com/ece750edd7.js" crossorigin="anonymous"></script>
 <p>Bash is great for creating easy workflows and scripts. One of the downsides of Bash is, if any command fails to run, we have to run from the beginning every command again. As a solution, there are several methods available that can create workflows that are robust, reuseable and shareable in a clear and easy way. For flexible workflow creation, the most famous methods are <a href="https://www.nextflow.io/">NextFlow</a> and <a href="https://snakemake.readthedocs.io/en/stable/">Snakemake</a>.</p>
-<section id="connecting-to-the-server" class="level2">
-<h2 class="anchored" data-anchor-id="connecting-to-the-server">Connecting to the Server</h2>
-<p>Today, we will connect to one of the DRP servers.</p>
-<p>To access the server, you will need to use the Terminal application on your local machine. Windows, Mac and Linux computers all have a built in Terminal application. There are also many <a href="https://github.com/cdleon/awesome-terminals">third party Terminal applications</a> if you desire a more stylish or interactive setup.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="op">&lt;</span>UUN<span class="op">&gt;</span>@bifx-core1.bio.ed.ac.uk</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You might be asked if you trust the server, make sure to answer yes. Once you’ve entered your password you should connect to the server and see something like the following:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Welcome</span> to Ubuntu 24.04.4 LTS <span class="er">(</span><span class="ex">GNU/Linux</span> 6.8.0-117-generic x86_64<span class="kw">)</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Documentation:  https://help.ubuntu.com</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Management:     https://landscape.canonical.com</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Support:        https://ubuntu.com/pro</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">################################################################################</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">THIS</span> DEVICE IS PART OF A PRIVATE NETWORK.</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">Unauthorised</span> access or use of this equipment is prohibited </span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ex">and</span> constitutes an offence under the Computer Misuse Act 1990.</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">If</span> you are not authorised to use this system, terminate this </span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ex">session</span> now.</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ex">All</span> activity on this system is monitored and recorded.</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="ex">Please</span> direct any queries to IS.Helpline@ed.ac.uk.</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">################################################################################</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>UUN<span class="op">&gt;</span>@bifx-core1:~$</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This prompt shows that you are logged in to the bifx-core1 bioinformatics server, and that you are in your home directory (which is referred to using the ~ character on Linux systems).</p>
-<p>Please see our <a href="https://drp-hcb-bioinformatics.github.io/DRP-HCB-Bioinformatics/user_policy.html">website</a> for more specific instructions on using the DRP-HCB bioinformatics servers.</p>
-<section id="set-up-a-web-directory" class="level3">
-<h3 class="anchored" data-anchor-id="set-up-a-web-directory">Set up a web directory</h3>
-<p>During this workshop, we will generate visual outputs that are best viewed in a web browser. Accounts on the DRP-HCB bioinformatics servers have access to a web server to allow you to view your files online.</p>
-<p>If you don’t have access to a web server, you can still view the files on your local machine by downloading them using <a href="https://filezilla-project.org/">FileZilla</a> or another file transfer program.</p>
-<p>Create a <code>public_html</code> directory in your home. This will allow you to view files directly on the web.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> ~/public_html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Running <code>cd</code> insures you are in your home space (although you should be there already).</p>
-<p>You should now be able to access files through <code>https://bifx-core3.bio.ed.ac.uk/~UUN</code> replacing the UUN with your own UUN.</p>
-<p><strong>Note:</strong> This is open to the public, so do not use this directory to store any private or sensitive information. You should NOT make your entire home folder visible via public_html.</p>
-</section>
-<section id="set-up-a-workshop-directory" class="level3">
-<h3 class="anchored">Set up a workshop directory</h3>
-<p>During one of our previous workshops, we downloaded sequencing data that we will use again today. We have subsampled the data to make sure commands do not take a long time to run. To make sure the data is available for everyone, please copy the data to your home folder. This is the folder we will use to create a Snakemake pipeline.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-R</span> /library/training/ASD/05_BBP/ ~/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>To be able to easily see any of the results through your <code>public_html</code> directory, create a symbolic link to the workshop directory inside the folder.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/public_html</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> ~/05_BBP . </span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/05_BBP </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Or if you are not working on the DRP server.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">## No need to run this if working on the DRP-HCB bioinformatics server</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://bifx-core3.bio.ed.ac.uk/training/ASD/BBP.tar.gz</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzvf</span> BBP.tar.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>To start working with Snakemake, we will take a look at a simple command that counts the number of sequences within a zipped fastq file. This might not be the most exciting command, but a good place to start. To run it for a single sample, run the following command.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$(</span><span class="fu">zcat</span> data/SRR15372747_ss_1.fastq.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span> / 4  <span class="kw">|</span><span class="fu">bc</span> <span class="op">&gt;</span> SRR15372747_ss_1.fastq.count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We will work with a different dataset, still sequencing data however in this case we will work with paired end data. To start working with Snakemake, we will take a look at a simple command that counts the number of sequences within a zipped fastq file. This might not be the most exciting command, but a good place to start. To run it for a single sample, lets move to the correct folder within our run the following command.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$(</span><span class="fu">zcat</span> data/SRR15372747_ss_1.fastq.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span> / 4  <span class="kw">|</span><span class="fu">bc</span> <span class="op">&gt;</span> SRR15372747_ss_1.fastq.count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="challenge">
-<h2 class="anchored" data-anchor-id="set-up-a-workshop-directory">
+<h2 class="anchored">
 <i class="fas fa-pencil-alt"></i> Challenge:
 </h2>
 <p>What file is generated at the end of this command? What is inside the file?</p>
@@ -298,8 +241,6 @@ Solution
 </details>
 </div>
 <p>It is import to know what we want our script to do before writing code with Snakemake. We need to know what files go in, which files come out and what the command needs to be run to get from the input to the output. But first, what actually is Snakemake?</p>
-</section>
-</section>
 <section id="snakemake" class="level2">
 <h2 class="anchored" data-anchor-id="snakemake">Snakemake</h2>
 <p>Snakemake can help the writing of reliable, scalable and reproducible scientific workflows as a series of chained <strong>rules</strong>. Simple workflows to replace shell scripts can be written in a few lines of code, while for more complex cases there is support for conda integration, software containers, cluster execution, cloud execution, etc. You can also add Python and R code directly into your workflow.</p>
@@ -317,19 +258,19 @@ Solution
 <section id="rules" class="level3">
 <h3 class="anchored">Rules</h3>
 <p>Snakemake works with chunks of code that are called rules. These rules are commands that are part of the workflow. Each rule needs a definition of what is the input we need, what is the output we expect, and what happens within the rule. Each rule also has a name, often a description of what is being done within the rule. Lets look at the following rule. This is the example of a rule of the command we looked at before (the command which counts the number of sequences in a zipped fastq file).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    <span class="co"># New generic read counter</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">rule</span> countreads:</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="ex">input:</span>  <span class="st">"data/SRR15372746_ss_1.fastq.gz"</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="ex">output:</span> <span class="st">"SRR15372746_ss_1.fastq.count"</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">shell:</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"echo </span><span class="va">$(</span><span class="fu">zcat</span> {input} <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span><span class="st"> / 4  |bc &gt; {output}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>    <span class="co"># New generic read counter</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">rule</span> countreads:</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="ex">input:</span>  <span class="st">"data/SRR15372746_ss_1.fastq.gz"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="ex">output:</span> <span class="st">"SRR15372746_ss_1.fastq.count"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">shell:</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"echo </span><span class="va">$(</span><span class="fu">zcat</span> {input} <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span><span class="st"> / 4  |bc &gt; {output}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This rule named <code>countreads</code> is not very flexible, the names of the files are set within the rule, meaning the rule will only work for a single file. What we generally want is rules that will work on more than just one sample. For that, we need to write rules that are generic. Snakemake uses things called <strong>wildcards</strong> and <strong>placeholders</strong> to create flexible rules. The generic version of the rule above using these <strong>wildcards</strong> and <strong>placeholders</strong> is shown below.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># New generic read counter</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> countreads:</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  <span class="st">"data/{sample}.fastq.gz"</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span> <span class="st">"{sample}.fastq.count"</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"echo </span><span class="va">$(</span><span class="fu">zcat</span> {input} <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span><span class="st"> / 4  |bc &gt; {output}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># New generic read counter</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> countreads:</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  <span class="st">"data/{sample}.fastq.gz"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span> <span class="st">"{sample}.fastq.count"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"echo </span><span class="va">$(</span><span class="fu">zcat</span> {input} <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span><span class="st"> / 4  |bc &gt; {output}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this rule, <code>{sample}</code> is a wildcard. A wildcard can contain any name that can be replaced by a name. Using the same wildcards in the input and output is what tells Snakemake how to create output files from input files and tie them together. Multiple wildcards can be used within one rule if need. The placeholders are <code>{input}</code> and <code>{output}</code>. These are defined names that refer to the input and output defined in the rule. There are other placeholder names that we will look at later on in the workshop. Before we move on, we need to know the rules of the rules.</p>
 <div class="key-points">
 <h2 class="anchored" data-anchor-id="rules">
@@ -343,7 +284,7 @@ Solution
 </ul>
 </div>
 <p>Save this rule into a file, make sure the file named <code>Snakefile</code>. We can use <code>nano</code> to do this on the server. Once saved into a file, lets take a look and see what happens when we run this rule.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1 SRR15372746_ss_1.fastq.count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1 SRR15372746_ss_1.fastq.count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this command the <code>-j</code> indicates how many cores can be used.</p>
 <div class="challenge">
 <h2 class="anchored">
@@ -360,19 +301,19 @@ Solution
 <i class="far fa-eye"></i> Solution:
 </h2>
 <p>To count the number of sequences in SRR15372746_ss_2.fastq.gz, we need to replace the output in the command.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1 SRR15372746_ss_2.fastq.count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1 SRR15372746_ss_2.fastq.count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
 </div>
 <p>Eventhough we did not define exactly which files we want within the Snakefile, Snakemake can figure out what it needs to do from the output file we told it to create. However, having to run the command for each of our files is not ideal. Luckily for us, in Snakemake (like in Python), we can define arrays. To add an array to the top of Snakemake, we can add the following to our file.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samples</span> = [<span class="st">"SRR15372746_ss_1"</span>, <span class="st">"SRR15372746_ss_2"</span>, <span class="st">"SRR15372747_ss_1"</span>, <span class="st">"SRR15372747_ss_2"</span>, <span class="st">"SRR15372748_ss_1"</span>, <span class="st">"SRR15372748_ss_2"</span>, <span class="st">"SRR15372749_ss_1"</span>, <span class="st">"SRR15372749_ss_2"</span>, <span class="st">"SRR15372750_ss_1"</span>, <span class="st">"SRR15372750_ss_2"</span>, <span class="st">"SRR15372751_ss_1"</span>, <span class="st">"SRR15372751_ss_2"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samples</span> = [<span class="st">"SRR15372746_ss_1"</span>, <span class="st">"SRR15372746_ss_2"</span>, <span class="st">"SRR15372747_ss_1"</span>, <span class="st">"SRR15372747_ss_2"</span>, <span class="st">"SRR15372748_ss_1"</span>, <span class="st">"SRR15372748_ss_2"</span>, <span class="st">"SRR15372749_ss_1"</span>, <span class="st">"SRR15372749_ss_2"</span>, <span class="st">"SRR15372750_ss_1"</span>, <span class="st">"SRR15372750_ss_2"</span>, <span class="st">"SRR15372751_ss_1"</span>, <span class="st">"SRR15372751_ss_2"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In itself, this will not do anything if we were to run it now. To run the count command for each one of our inputs, we can write a rule at the top that defines what outputs we want from the script itself. This rule is called <code>all</code>. One rule to rule it all.</p>
 <p>To tell Snakemake we want multiple files, we can use a function called <code>expand</code>, which can create outputs using an array of names. Since we have defined an array for all the samples in our folder, we can use that array to define we want a count file for all samples. The <code>all</code> rule would look as followed:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One rule to rule the output</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> all:</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  expand<span class="er">(</span><span class="st">"{sample}.fastq.count"</span><span class="ex">,</span> sample=samples<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One rule to rule the output</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> all:</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  expand<span class="er">(</span><span class="st">"{sample}.fastq.count"</span><span class="ex">,</span> sample=samples<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Once the array and the <code>all</code> rule are in place within our Snakefile, we can call Snakemake to generate all the results. Because we defined the output we expected, we do not need to tell Snakemake which files to create.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="challenge">
 <h2 class="anchored">
 <i class="fas fa-pencil-alt"></i> Challenge:
@@ -392,40 +333,40 @@ Solution
 </details>
 </div>
 <p>This is amazing, but still we have not unlocked the full magic of Snakemake. At this point, we fully define which files Snakemake should be creating, however if we want a pipeline that is fully automated, Snakemake should be able to grab the names from the files we have and create the output we want without our input. Snakemake can do this using a standard package which is called glob. The example below will grab the names from the files in the data folder. Again, we use a wildcard, however in this case we use it to extract the names from the files. This means we can replace the array and automatically grab the sample names from the files we have.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">from</span> glob import glob</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="ex">samples</span> = glob_wildcards<span class="er">(</span><span class="st">"data/{sample}.fastq.gz"</span><span class="kw">)</span><span class="ex">.sample</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">from</span> glob import glob</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">samples</span> = glob_wildcards<span class="er">(</span><span class="st">"data/{sample}.fastq.gz"</span><span class="kw">)</span><span class="ex">.sample</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The Snakemake file should now look like as followed.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">from</span> glob import glob</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="ex">samples</span> = glob_wildcards<span class="er">(</span><span class="st">"data/{sample}.fastq.gz"</span><span class="kw">)</span><span class="ex">.sample</span> </span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># One rule to rule the output</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> all:</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  expand<span class="er">(</span><span class="st">"{sample}.fastq.count"</span><span class="ex">,</span> sample=samples<span class="kw">)</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="co"># New generic read counter</span></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> countreads:</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  <span class="st">"data/{sample}.fastq.gz"</span></span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span> <span class="st">"{sample}.fastq.count"</span></span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"echo </span><span class="va">$(</span><span class="fu">zcat</span> {input} <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span><span class="st"> / 4  |bc &gt; {output}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">from</span> glob import glob</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">samples</span> = glob_wildcards<span class="er">(</span><span class="st">"data/{sample}.fastq.gz"</span><span class="kw">)</span><span class="ex">.sample</span> </span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># One rule to rule the output</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> all:</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  expand<span class="er">(</span><span class="st">"{sample}.fastq.count"</span><span class="ex">,</span> sample=samples<span class="kw">)</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># New generic read counter</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> countreads:</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  <span class="st">"data/{sample}.fastq.gz"</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span> <span class="st">"{sample}.fastq.count"</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"echo </span><span class="va">$(</span><span class="fu">zcat</span> {input} <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span><span class="st"> / 4  |bc &gt; {output}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Save this to the Snakemake file. Okay lets run it.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Snakemake tells us that all the files are already created. This is one of the powers of Snakemake, it checks whether expected output already exists, and if they exists, Snakemake will not rerun rules. However if we make changes in the input…</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> data/SRR15372746_ss_1.fastq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> data/SRR15372746_ss_1.fastq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>And run Snakemake…</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Snakemake will rerun the command only for changed file. Snakemake checks if any changes have been made to the input file since the output was generated. If we want to force all the output to be regenerated, we can also force Snakemake using the <code>-F</code> flag.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1 <span class="at">-F</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1 <span class="at">-F</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Currently, we only have a single rule within our Snakemake script, however we can add multiple rules. Previously for our fastq files, we ran FastQC and MultiQC. Lets add these to our workflow. For each rule, we need to know the input, the output and the command we want to run. We will test the command first on the command line to check what the command is and which files are generated.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> data/SRR15372746_ss_1.fastq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> data/SRR15372746_ss_1.fastq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The command has an input, however on the command file the output is not defined. By default, FastQC will generate a file in the same folder as the input file.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The output files from FastQC are <code>SRR15372746_ss_1_fastqc.html</code> and <code>SRR15372746_ss_1_fastqc.zip</code>. Two output files makes things interesting, since we only defined single inputs or outputs in our rules so far. Snakemake rule can have multiple outputs or inputs defined. Each input or output will have its own name added to the definition. In this case, the output could be the following.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">output:</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">html</span> = <span class="st">"data/{sample}_fastqc.html"</span>,</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">zip</span> = <span class="st">"data/{sample}_fastqc.zip"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">output:</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">html</span> = <span class="st">"data/{sample}_fastqc.html"</span>,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">zip</span> = <span class="st">"data/{sample}_fastqc.zip"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="challenge">
 <h2 class="anchored">
 <i class="fas fa-pencil-alt"></i> Challenge:
@@ -441,14 +382,14 @@ Solution
 <i class="far fa-eye"></i> Solution:
 </h2>
 <p>The first thing to add is the rule. Similar to the previous rule, we need to create a generic piece of code that will run FastQC indepent of which sample we want to look at. For the FastQC command, the rule would look as followed:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run fastqc for fastq files</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> fastqcrun:</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  <span class="st">"data/{sample}.fastq.gz"</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">html</span> = <span class="st">"data/{sample}_fastqc.html"</span>,</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">zip</span> = <span class="st">"data/{sample}_fastqc.zip"</span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fastqc {input}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run fastqc for fastq files</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> fastqcrun:</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  <span class="st">"data/{sample}.fastq.gz"</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">html</span> = <span class="st">"data/{sample}_fastqc.html"</span>,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">zip</span> = <span class="st">"data/{sample}_fastqc.zip"</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fastqc {input}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
 </div>
@@ -467,49 +408,49 @@ Solution
 <i class="far fa-eye"></i> Solution:
 </h2>
 <p>To add to the rule <code>all</code>, we can define multiple inputs by adding a line. Make sure to add a comma behind the initial expected results.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One rule to rule the output</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> all:</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  </span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>        <span class="ex">counts</span> = expand<span class="er">(</span><span class="st">"{sample}.fastq.count"</span><span class="ex">,</span> sample=samples<span class="kw">)</span><span class="ex">,</span></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">fastqcs</span> = expand<span class="er">(</span><span class="st">"data/{sample}_fastqc.html"</span><span class="ex">,</span> sample=samples<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One rule to rule the output</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> all:</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  </span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>        <span class="ex">counts</span> = expand<span class="er">(</span><span class="st">"{sample}.fastq.count"</span><span class="ex">,</span> sample=samples<span class="kw">)</span><span class="ex">,</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">fastqcs</span> = expand<span class="er">(</span><span class="st">"data/{sample}_fastqc.html"</span><span class="ex">,</span> sample=samples<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
 </div>
 <p>Now run snakemake and check if files are being generated. Run Snakemake using 2 cores instead of 1 and see what happens.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Snakemake should now be running two commands at the same time. Another one of Snakemakes powers is knowing how many cores or threads it can used and using them to the fullest extent.</p>
 </section>
 <section id="threads" class="level3">
 <h3 class="anchored" data-anchor-id="threads">Threads</h3>
 <p>Snakemake can run multiple jobs at the same time, using a set number of threads that it can work on. Some of the commands used in bioinformatics can also use multiple threads to work with. FastQC is an example of a tool that can work on multiple threads at the same time. Using the <code>-t</code> option within FastQC makes it so we can set the number of threads used.</p>
 <p><em><strong>Note</strong>: Since you are working on a shared server, the max amount of threads to set generally on this server is 10. For now, we will set it to maximum 2.</em></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">-t</span> 2 data/SRR15372746_ss_1.fastq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">-t</span> 2 data/SRR15372746_ss_1.fastq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>We can add this to Snakemake as well. To make sure that Snakemake can distribute jobs well and allow commands to use multiple threads, we can set the number of threads for each of the rules. For the FastQC that would look as followed.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run fastqc for fastq files</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> fastqcrun:</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  <span class="st">"data/{sample}.fastq.gz"</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">html</span> = <span class="st">"data/{sample}_fastqc.html"</span>,</span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">zip</span> = <span class="st">"data/{sample}_fastqc.zip"</span></span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    <span class="ex">threads:</span> 4</span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
-<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fastqc -t {threads} {input}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run fastqc for fastq files</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> fastqcrun:</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  <span class="st">"data/{sample}.fastq.gz"</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">html</span> = <span class="st">"data/{sample}_fastqc.html"</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">zip</span> = <span class="st">"data/{sample}_fastqc.zip"</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="ex">threads:</span> 4</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fastqc -t {threads} {input}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Here again we use a placeholder in the command named <code>threads</code>. We can set the optimal number of threads for each rule and then when running Snakemake we can set the number of threads we have. Even if the number of threads we have available is lower than the optimal set for a rule, snakemake will figure out how to distribute the threads.</p>
 <p>An easy way to check how many threads are used for each rule is to use Snakemake’s dry-run option (-n). This displays the commands that would be executed, along with the number of threads assigned to each of the commands, without actually running them. Dry-runs are especially useful when setting up large workflows, as they allow us to check which commands will be executed and verify that all the rules and dependencies are correctly connected before running the workflow.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 2 <span class="at">-F</span> <span class="at">-n</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 2 <span class="at">-F</span> <span class="at">-n</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this case, it will use 2 threads for each command, running only a single command at a time. Play around with the number of threads and see what happens.</p>
 </section>
 <section id="linking-rules" class="level3">
 <h3 class="anchored">Linking Rules</h3>
 <p>So far, we have only looked at independent rules. The power of Snakemake is that we can link rules to each other. A step often made after FastQC is running MultiQC, to create a single report for all the samples we are looking at. For the MultiQC command, we can run it providing the folder or specify the files to use. The command for MultiQC is the following.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">multiqc</span> <span class="at">-o</span> multiqc_report data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">multiqc</span> <span class="at">-o</span> multiqc_report data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Our input for MultiQC is all the FastQC results, the output of the command is a folder. Both of these make things complicated in the creation of the rule. We used <code>expand</code> previously in the rule <code>all</code>, we can use it again for the input definition of the rule. It is better to define the output as a file within the output folder, especially if we need the output in another linked rule. Therefore lets check which files are generated and create the rule.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create multiqc report from fastqc reports</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> multiqcrun:</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  expand<span class="er">(</span><span class="st">"data/{sample}_fastqc.zip"</span><span class="ex">,</span> sample=samples<span class="kw">)</span></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span> <span class="st">"multiqc_report/multiqc_report.html"</span></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"multiqc -o multiqc_report {input}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create multiqc report from fastqc reports</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> multiqcrun:</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  expand<span class="er">(</span><span class="st">"data/{sample}_fastqc.zip"</span><span class="ex">,</span> sample=samples<span class="kw">)</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span> <span class="st">"multiqc_report/multiqc_report.html"</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"multiqc -o multiqc_report {input}"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To define this as the expected output of the workflow, we can remove the fastqc results from the <code>all</code> rule.</p>
 <div class="challenge">
 <h2 class="anchored" data-anchor-id="linking-rules">
@@ -526,17 +467,17 @@ Solution
 <i class="far fa-eye"></i> Solution:
 </h2>
 <p>We can remove the fastqc result and exchange it for the multiqc report.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One rule to rule the output</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> all:</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  </span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>        <span class="ex">counts</span> = expand<span class="er">(</span><span class="st">"{sample}.fastq.count"</span><span class="ex">,</span> sample=samples<span class="kw">)</span><span class="ex">,</span></span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">multiqc</span> = <span class="st">"multiqc_report/multiqc_report.html"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One rule to rule the output</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> all:</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  </span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>        <span class="ex">counts</span> = expand<span class="er">(</span><span class="st">"{sample}.fastq.count"</span><span class="ex">,</span> sample=samples<span class="kw">)</span><span class="ex">,</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">multiqc</span> = <span class="st">"multiqc_report/multiqc_report.html"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
 </div>
 <p>The reason we can remove fastqc from the all rule while having to keep the count files within the rule is related to the order in which Snakemake runs the rules. To generate the MultiQC report, Snakemake needs the FastQC results as its input. So, if Snakemake needs to generate the MultiQC report, it will automatically run the FastQC rule first to produce the required results.</p>
 <p>To understand which rules need to be executed to generate the final results, we can create a rule graph. This visualizes the dependencies between rules and shows how Snakemake determines the order in which they need to run.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">--rulegraph</span>  <span class="kw">|</span> <span class="ex">dot</span> <span class="at">-Tpng</span> <span class="op">&gt;</span> rulegraph.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">--rulegraph</span>  <span class="kw">|</span> <span class="ex">dot</span> <span class="at">-Tpng</span> <span class="op">&gt;</span> rulegraph.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Take a look at the results in the image below or find the image <a href="https://bifx-core3.bio.ed.ac.uk/training/ASD/BBP/rulegraph.png">here</a>.</p>
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
@@ -545,16 +486,58 @@ Solution
 </figure>
 </div>
 <p>To check exactly which rules will be run on which files, we can create something called a Directed Acyclic Graph (or DAG).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">--dag</span>  <span class="kw">|</span> <span class="ex">dot</span> <span class="at">-Tpng</span> <span class="op">&gt;</span> dag.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">--dag</span>  <span class="kw">|</span> <span class="ex">dot</span> <span class="at">-Tpng</span> <span class="op">&gt;</span> dag.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The results can be found <a href="https://bifx-core3.bio.ed.ac.uk/training/ASD/BBP/dag.png">here</a></p>
 <p>Finally, lets run the full pipeline.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 2 <span class="at">-F</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>For more information about Snakemake and help getting started, take a look at the <a href="https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html">Snakemake tutorial</a>. There is also a more in depth training on Snakemake available on <a href="https://carpentries-incubator.github.io/snakemake-novice-bioinformatics/">carpentry</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 2 <span class="at">-F</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="challenge">
 <h2 class="anchored">
 <i class="fas fa-pencil-alt"></i> Challenge:
 </h2>
-<p>Take any of the workflows we worked through previously and make it into a Snakemake workflow.</p>
+<p>Add a rule to run trim_galore on the paired reads. Because this data is paired, the command will look slightly different. The command itself will be the following for a single sample.</p>
+<pre><code>trim_galore --cores 2 --fastqc -q 20 --length 20 --stringency 3 --paired data/SRR15372747_ss_1.fastq.gz data/SRR15372747_ss_2.fastq.gz -o data/</code></pre>
+<details>
+<summary>
+Solution
+</summary>
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
+<h2 class="anchored">
+<i class="far fa-eye"></i> Solution:
+</h2>
+<p>Checking what goes in and what comes out, the rule would be as followed.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Trim paired reads</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> readstrimgalore:</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  </span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>        <span class="ex">forreads</span> = <span class="st">"data/{sample}_1.fastq.gz"</span>,</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>        <span class="ex">revreads</span> = <span class="st">"data/{sample}_2.fastq.gz"</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    <span class="ex">output:</span> </span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>        <span class="ex">trimforreads</span> = <span class="st">"data/{sample}_1_val_1.fq.gz"</span>,</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>        <span class="ex">trimrevreads</span> = <span class="st">"data/{sample}_2_val_2.fq.gz"</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    <span class="ex">threads:</span> 2</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>    <span class="ex">shell:</span></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"trim_galore --cores {threads} --fastqc -q 20 --length 20 --stringency 3 --paired {input.forreads} {input.revreads} -o data/"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</details>
+</div>
+<p>When implementing this rule, we also need to change a few things at the top of the document. We now need to be able to give two input files that have the same sample name but two different values when it comes to orientation. The following would fix the issue and let us do things in pairs of reads.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ex">from</span> glob import glob</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="ex">samples</span> = glob_wildcards<span class="er">(</span><span class="st">"data/{sample}_1.fastq.gz"</span><span class="kw">)</span><span class="ex">.sample</span> </span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="ex">orientations</span> = <span class="pp">[</span><span class="ss">1,2</span><span class="pp">]</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="co"># One rule to rule the output</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> all:</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    <span class="ex">input:</span>  </span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>        <span class="ex">counts</span> = expand<span class="er">(</span><span class="st">"{sample}_{orientation}.fastq.count"</span><span class="ex">,</span> sample=samples, orientation=orientations<span class="kw">)</span><span class="ex">,</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>        <span class="ex">multiqc</span> = <span class="st">"multiqc_report/multiqc_report.html"</span>,</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>        <span class="ex">trimming</span> = expand<span class="er">(</span><span class="st">"data/{sample}_{orientation}_val_{orientation}.fq.gz"</span><span class="ex">,</span> sample=samples, orientation=orientations<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>As you can see, Snakemake is flexible, but can become complex easily. For more information about Snakemake and help getting started, take a look at the <a href="https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html">Snakemake tutorial</a>. There is also a more in depth training on Snakemake available on <a href="https://carpentries-incubator.github.io/snakemake-novice-bioinformatics/">carpentry</a></p>
+<div class="challenge">
+<h2 class="anchored">
+<i class="fas fa-pencil-alt"></i> Challenge:
+</h2>
+<p>Take any of the workflows we worked through in any of the previous workshops and make it into a Snakemake workflow.</p>
 </div>
 
 

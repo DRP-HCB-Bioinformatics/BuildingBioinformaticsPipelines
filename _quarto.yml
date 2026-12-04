@@ -8,6 +8,8 @@ website:
     contents:
       - href: index.qmd
         text: Home
+      - href: 00_Setup.qmd
+        text: Setup
       - href: 01_Bash.qmd
         text: Bash
       - href: 02_Snakemake.qmd

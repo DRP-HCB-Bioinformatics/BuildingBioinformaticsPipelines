@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -161,6 +161,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./00_Setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Setup</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./01_Bash.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Bash</span></a>
   </div>
@@ -192,8 +198,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#set-up-a-web-directory" id="toc-set-up-a-web-directory" class="nav-link" data-scroll-target="#set-up-a-web-directory">Set up a web directory</a></li>
   <li><a href="#set-up-a-workshop-directory" id="toc-set-up-a-workshop-directory" class="nav-link" data-scroll-target="#set-up-a-workshop-directory">Set up a workshop directory</a></li>
   </ul></li>
-  <li><a href="#shell-script" id="toc-shell-script" class="nav-link" data-scroll-target="#shell-script">Shell Script</a></li>
   <li><a href="#text-editors" id="toc-text-editors" class="nav-link" data-scroll-target="#text-editors">Text Editors</a></li>
+  <li><a href="#shell-script" id="toc-shell-script" class="nav-link" data-scroll-target="#shell-script">Shell Script</a></li>
   <li><a href="#handling-samples" id="toc-handling-samples" class="nav-link" data-scroll-target="#handling-samples">Handling Samples</a></li>
   <li><a href="#chip-seq-example" id="toc-chip-seq-example" class="nav-link" data-scroll-target="#chip-seq-example">ChIP-Seq example</a></li>
   </ul>
@@ -280,42 +286,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> 05_BBP</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="shell-script" class="level2">
-<h2 class="anchored" data-anchor-id="shell-script">Shell Script</h2>
-<p>In simple terms a shell script is a txt file containing commands which are run one after the other from top to bottom.</p>
-<p>Take this simple echo command that prints a hello message</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> Hello</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If we put this into a script file (ending ‘.sh’) we have our first script, here we use echo to print the echo command and its message to our script</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'echo Hello'</span> <span class="op">&gt;</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This can be run with;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> my_script.sh </span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#or </span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sh</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="challenge">
-<h2 class="anchored">
-<i class="fas fa-pencil-alt"></i> Challenge:
-</h2>
-<p>Edit your script with a custom message and to print today’s date</p>
-Remember we can append a file with ‘&gt;&gt;’
-<details>
-<summary>
-Solution
-</summary>
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span></p>
-<h2 class="anchored">
-<i class="far fa-eye"></i> Solution:
-</h2>
-<p>echo ‘echo The date is’ &gt;&gt; my_script.sh</p>
-<p>echo date &gt;&gt; my_script.sh</p>
-</div>
-</details>
-</div>
-<p>Your script should now contain multiple lines which are run in order, as complexity grows its easier to use a text editor to create or edit scripts.</p>
-</section>
 <section id="text-editors" class="level2">
 <h2 class="anchored" data-anchor-id="text-editors">Text Editors</h2>
-<p>Several command line text editors exist for creating and editing files.</p>
+<p>Before we write our first script, lets look at command line text editors, several exist for creating and editing files.</p>
 <ul>
 <li>Highly customisable and extensible:
 <ul>
@@ -329,63 +302,123 @@ Solution
 </ul>
 <p>Today we will briefly look at <code>nano</code>, which is simple to use and installed on all Linux distributions. Nano is specifically designed for editing plain text files, the staple input/output format used by most command line tools.</p>
 <p>Command line text editors are not designed to take the place of feature rich graphical word processors for creating highly formatted documents (Microsoft Word, Google Docs etc). Instead, they are fast and versatile editors for command line programming.</p>
-<p>To open your script in <code>nano</code> use;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Try typing some text into your editor, maybe add some comments beginning with ‘#’, these will not be run by shell.</p>
+<p>To open/create your script in <code>nano</code> use;</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add this <strong>shebang</strong> line to the start of the script;</p>
+<p>#!/bin/bash</p>
+<p>This tells the operating system this is a bash script, while not always strictly necessary it is good practice.</p>
 <p>Specific nano options are shown at the bottom (run by holding CTRL + your chosen option).</p>
 <p>To exit and save your file use <code>CTRL+X</code>, it will then prompt you with:</p>
 <p>Save modified buffer? Yes/No</p>
 <p>And to confirm your file name:</p>
 <p>File Name to Write: my_script.sh</p>
 <p>If the file has not been edited it will simply close.</p>
+</section>
+<section id="shell-script" class="level2">
+<h2 class="anchored" data-anchor-id="shell-script">Shell Script</h2>
+<p>In simple terms a shell script is a text file containing commands which are run one after the other from top to bottom.</p>
+<p>Take this simple echo command that prints a hello message</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> Hello</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add this line to your script with nano;</p>
+<p>echo Hello</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<!-- removed echo echo >>
+If we put this into a script file (ending '.sh') we have our first script, here we use echo to print the echo command and its message to our script
+``` bash
+echo 'echo Hello' > my_script.sh
+```
+Remember we can append a file with '>>'
+
+echo 'echo The date is' >> my_script.sh 
+
+echo date >> my_script.sh 
+-->
+<p>This can be run with;</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> my_script.sh </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Or use 'sh' for shell</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sh</span> my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="challenge">
+<h2 class="anchored">
+<i class="fas fa-pencil-alt"></i> Challenge:
+</h2>
+<p>Edit your script with a custom message and to print today’s date, maybe add a comment starting with ‘#’ (this will not be run)</p>
+<details>
+<summary>
+Solution
+</summary>
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
+<h2 class="anchored">
+<i class="far fa-eye"></i> Solution:
+</h2>
+<p>Open your script with;</p>
+<p>nano my_script.sh</p>
+<p>You should have something like’</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># This script gives today's date</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> Hello</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> The date is</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</details>
+</div>
+<p>Your script should now contain multiple lines which are run in order.</p>
 <p>Optionally, to make your script <strong>executable</strong>;</p>
-<p>Add this shebang line to the start of the script with a text editor</p>
-<p>#!/bin/bash</p>
-<p>Use the ‘chmod’ command to make the script eXecutable for All users.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> a+x my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use the ‘chmod’ command to make the script executable (x) for all (a) users.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> a+x my_script.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can confirm the permissions with ‘ls -l’, note it should also change colour.</p>
 <p>This can then be run by just referencing the script with its path;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./my_script.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./my_script.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Because it contains the shebang line it will run without needing to use the bash or sh commands just like any other tool, note it needs to be on you PATH in order to call it from anywhere.</p>
 </section>
 <section id="handling-samples" class="level2">
 <h2 class="anchored" data-anchor-id="handling-samples">Handling Samples</h2>
 <p>We have seen how to run multiple commands within in a single script, next we will look at how to run multiple samples through the same script simultaneously.</p>
 <p>The <a href="https://www.man7.org/linux/man-pages/man1/xargs.1.html">xargs</a> utility is ideal for passing multiple arguments to a script.</p>
 <p>Also see <a href="https://www.gnu.org/software/parallel/">parallel</a> for more complex tasks.</p>
-<p>Here, the first section echos some fruits and pipes that into xargs which passes 1 item (defined by -n 1) at a time and appends it to the final echo command by default;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"apple banana cherry"</span> <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 echo <span class="st">"Fruit:"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here, the first section echos some fruits and pipes that into xargs which passes 1 item at a time (defined by ‘-n 1’ for as max arguments) and appends it to the final echo command by default;</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"apple banana cherry"</span> <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 echo <span class="st">"Fruit:"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="chip-seq-example" class="level2">
 <h2 class="anchored" data-anchor-id="chip-seq-example">ChIP-Seq example</h2>
-<p>Using the FASTQ data from the ChIP-Seq workshop we can repeat the <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/">FastQC</a> steps, the files can be found in the fastq folder.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; Updated upstream Using the FASTQ data from the ChIP-Seq workshop we can repeat the <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/">FastQC</a> steps, the files can be found in the fastq folder. ======= Using some ChIP-Seq FASTQ data, we will run quality control checks with <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/">FastQC</a>, first lets create a symbolic link to those FASTQ files and store them in a new ‘fastq’ directory. As a reminder FASTQ files contain sequence reads and phred quality scores, FastQC generates reports based on the contents of the files. &gt;&gt;&gt;&gt;&gt;&gt;&gt; Stashed changes</p>
+<p>If not already done, here we are creating a new directory and a symbolic link (shortcut) to the FASTQ data;</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span> Updated <span class="ex">upstream</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="ex">=======</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> fastq</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> /library/training/ASD/03_HTSDAC/data/<span class="pp">*</span>fastq.gz fastq/.</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span> Stashed <span class="ex">changes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This passes the filename and path one by one to the FastQC tool</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/<span class="pp">*</span>.fastq.gz <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 fastqc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You might remember we had ran FastQC previously with a wildcard to run all samples, the previous command passes explicit names but FastQC is still only running one sample at a time.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fastqc fastq/*fastq.gz</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Adding the ‘-P’ processes argument means we can run all three samples as simultaneous processes</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/<span class="pp">*</span>.fastq.gz <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 <span class="at">-P</span> 3 fastqc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/<span class="pp">*</span>.fastq.gz <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 fastqc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>FastQC is generally run with a wildcard (*) to run all samples matching that pattern, the previous command passes explicit names but FastQC is still only running one sample at a time, when we add this to a script we want to run this only once per sample.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fastqc fastq/*fastq.gz</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Adding the ‘-P’ processes argument means we can run all three samples as simultaneous processes, note the overlaping progress reports and overall speed.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/<span class="pp">*</span>.fastq.gz <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 <span class="at">-P</span> 3 fastqc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>We can also read the contents of a file and pass that into xargs, first lets create a samples text file, here we are stripping the ‘.fastq.gz’ from the filenames using the basename command;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/ <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 basename <span class="at">-s</span> .fastq.gz <span class="op">&gt;</span> samples.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> fastq/<span class="pp">*</span>fastq.gz <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 basename <span class="at">-s</span> .fastq.gz <span class="op">&gt;</span> samples.txt </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Confirm samples.txt contains only our sample names, this allows us to reuse the sample name for different input and output formats.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Here we are now passing the contents of our samples.txt, since appending just a sample name to the end means Fastqc won’t work, we need to use placeholders to include the full filename with (replace) -I {} and inserting {} where we want the name to appear, note we don’t need to specify -n 1 here;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-P</span> 3 <span class="at">-I</span> {} fastqc fastq/{}.fastq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here we are now passing the contents of our samples.txt, since appending just a sample name to the end means Fastqc won’t work, we need to use <strong>placeholders</strong> to include the full filename with (replace) -I {} and inserting {} where we want the name to appear, note we don’t need to specify -n 1 here;</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-P</span> 3 <span class="at">-I</span> {} fastqc fastq/{}.fastq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>We will next look at running a script using xargs, lets create a script to run FastQC and print some additional progress.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> run_quality_control.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> run_quality_control.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Note, within a bash script the standard placeholder is $1</p>
 <p>Add these lines to your new script;</p>
-<p>echo “Running FastQC on $1”</p>
-<p>fastqc fastq/$1.fastq.gz</p>
-<p>echo “done”</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Running FastQC on </span><span class="va">$1</span><span class="st">"</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> fastq/<span class="va">$1</span>.fastq.gz</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"done"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>We can now run our new <em>script</em> using xargs</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 <span class="at">-P</span> 3 sh run_quality_control.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Note if we wanted to run MultiQC it would be best to do this outwidth our script, otherwise it would attempt to run this multiple times! Generally its best to create any directories and prepare data/references before running the script and make sure any paths are correctly defined within the script. This iterative script can additionally be launched from another script that sets everything up, ideally all steps in your wowkrflow should be documented. Finally running a script with <a href="https://www.man7.org/linux/man-pages/man1/nohup.1.html">nohup</a> and logging all outputs is recommended.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.txt <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-n</span> 1 <span class="at">-P</span> 3 sh run_quality_control.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Note if we wanted to run MultiQC it would be best to do this outwidth our script, otherwise it would attempt to run this multiple times! Generally its best to create any directories and prepare data/references before running the script and make sure any paths are correctly defined within the script. This iterative script can additionally be launched from another script that sets everything up, ideally all steps in your workflow should be documented. Finally running a script with <a href="https://www.man7.org/linux/man-pages/man1/nohup.1.html">nohup</a> and logging all outputs is recommended.</p>
 <div class="challenge">
 <h2 class="anchored">
 <i class="fas fa-pencil-alt"></i> Challenge:
 </h2>
-<p>Add the next Quality control step to your script, trimming with Trim Galore.</p>
+<p>Add the next Quality control step to your script, trimming with <a href="https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/">Trim Galore</a>, this is a wrapper for <a href="https://cutadapt.readthedocs.io/en/stable/">Cutadapt</a> which performs read trimming and optionally runs FastQC on the trimmed data.</p>
 <p>The previous command was;</p>
 <p>trim_galore –cores 4 –fastqc -q 20 –length 20 –stringency 3 CTCF_Rep1.fastq.gz CTCF_Rep2.fastq.gz Input_Control.fastq.gz</p>
 <p>Hints;</p>
@@ -408,12 +441,21 @@ Solution
 <p>Note, I’ve reduced cores as this will actually use 3x that (assuming running script xargs -P3)</p>
 <p>fastq/ path was added to the file name as we are running the script above that directory</p>
 <p>output directory has been specified with -o</p>
+<p>You should have something like this;</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Running FastQC on </span><span class="va">$1</span><span class="st">"</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> fastq/<span class="va">$1</span>.fastq.gz</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Initial FastQC done (</span><span class="va">$1</span><span class="st">)"</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="ex">trim_galore</span> <span class="at">--cores</span> 2 <span class="at">--fastqc</span> <span class="at">-q</span> 20 <span class="at">--length</span> 20 <span class="at">--stringency</span> 3 fastq/<span class="va">$1</span>.fastq.gz <span class="at">-o</span> fastq/</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Trimming done (</span><span class="va">$1</span><span class="st">)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Re-run with;</p>
 <p>cat samples.txt | xargs -n 1 -P 3 sh run_quality_control.sh</p>
-<p>Note this will re-run everything in the script regardless of what we previously ran.</p>
 </div>
 </details>
 </div>
+<p>Note running a script will re-run everything in the script regardless of what we previously ran (this could be costly in terms of time and compute power), we could comment out previously ran sections with ‘#’ but this is messy and we might forget to uncomment that down the line, another limitation of scripts like this is a simple typo in the middle of won’t be flagged until we reach that point in the script, which can be difficult to debug.</p>
 <p>These simple examples have demonstrated the power of using scripts, especially with a tool like xargs. It also has shown that the behavior of specific tools needs to be considered when running within a script, as complexity grows so does the chance for redundancy and difficulty in tracking progress/handling errors.</p>
 <!--
 For reference a complete data processing script would look something like [this](LINK).

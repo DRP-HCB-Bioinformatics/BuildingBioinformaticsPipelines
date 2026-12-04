@@ -1,0 +1,101 @@
+---
+title: "Setting Up"
+editor: visual
+---
+
+
+```{=html}
+<script src="https://kit.fontawesome.com/ece750edd7.js" crossorigin="anonymous"></script>
+```
+
+
+## Connecting to the Server
+
+To access the server, you will need to use the Terminal application on your local machine. Windows, Mac and Linux computers all have a built in Terminal application. There are also many [third party Terminal applications](https://github.com/cdleon/awesome-terminals) if you desire a more stylish or interactive setup.
+
+``` bash
+ssh <UUN>@bifx-core1.bio.ed.ac.uk
+```
+You might be asked if you trust the server, make sure to answer yes. Once you've entered your password you should connect to the server and see something like the following:
+
+``` bash
+Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-117-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+################################################################################
+THIS DEVICE IS PART OF A PRIVATE NETWORK.
+
+Unauthorised access or use of this equipment is prohibited 
+and constitutes an offence under the Computer Misuse Act 1990.
+If you are not authorised to use this system, terminate this 
+session now.
+
+All activity on this system is monitored and recorded.
+
+Please direct any queries to IS.Helpline@ed.ac.uk.
+
+################################################################################
+<UUN>@bifx-core1:~$
+```
+This prompt shows that you are logged in to the bifx-core1 bioinformatics server, and that you are in your home directory (which is referred to using the ~ character on Linux systems).
+
+Please see our [website](https://drp-hcb-bioinformatics.github.io/DRP-HCB-Bioinformatics/user_policy.html) for more specific instructions on using the DRP-HCB bioinformatics servers.
+
+### Set up a web directory
+
+During this workshop, we will generate visual outputs that are best viewed in a web browser. Accounts on the DRP-HCB bioinformatics servers have access to a web server to allow you to view your files online.
+
+If you don't have access to a web server, you can still view the files on your local machine by downloading them using [FileZilla](https://filezilla-project.org/) or another file transfer program.
+
+Create a `public_html` directory in your home. This will allow you to view files directly on the web.
+
+``` bash
+cd
+
+mkdir ~/public_html
+``` 
+Running `cd` insures you are in your home space (although you should be there already).
+
+You should now be able to access files through 
+`https://bifx-core3.bio.ed.ac.uk/~UUN` replacing the UUN with your own UUN.
+
+**Note:** This is open to the public, so do not use this directory to store any private or sensitive information. You should NOT make your entire home folder visible via public_html.
+
+### Set up a workshop directory
+
+During one of our previous workshops, we downloaded sequencing data that we will use again today. We have subsampled the data to make sure commands do not take a long time to run. To make sure the data is available for everyone, please copy the data to your home folder. This is the folder we will use to create Shell scripts and a Snakemake pipeline.
+
+<!-- suggested edit
+``` bash
+cp -R /library/training/ASD/05_BBP/ ~/
+```
+-->
+
+First we will create a working directory for today's workshop, next we will create symbolic links (shortcuts) to the data folders;
+``` bash
+mkdir 05_BBP
+ln -s /library/training/ASD/05_BBP/* ~/05_BBP/.
+```
+
+To be able to easily see any of the results through your `public_html` directory, create a symbolic link to the workshop directory inside the folder. 
+
+``` bash
+cd ~/public_html
+
+ln -s ~/05_BBP . 
+
+cd ~/05_BBP 
+```
+
+Or if you are not working on the DRP server.   
+
+``` bash
+## No need to run this if working on the DRP-HCB bioinformatics server
+wget https://bifx-core3.bio.ed.ac.uk/training/ASD/BBP.tar.gz
+
+tar -xzvf BBP.tar.gz
+
+cd 05_BBP
+```

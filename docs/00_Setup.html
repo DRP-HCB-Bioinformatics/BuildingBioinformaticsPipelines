@@ -226,7 +226,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="https://kit.fontawesome.com/ece750edd7.js" crossorigin="anonymous"></script>
 <section id="connecting-to-the-server" class="level2">
 <h2 class="anchored" data-anchor-id="connecting-to-the-server">Connecting to the Server</h2>
-<p>Today, we will connect to one of the DRP servers.</p>
 <p>To access the server, you will need to use the Terminal application on your local machine. Windows, Mac and Linux computers all have a built in Terminal application. There are also many <a href="https://github.com/cdleon/awesome-terminals">third party Terminal applications</a> if you desire a more stylish or interactive setup.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="op">&lt;</span>UUN<span class="op">&gt;</span>@bifx-core1.bio.ed.ac.uk</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You might be asked if you trust the server, make sure to answer yes. Once you’ve entered your password you should connect to the server and see something like the following:</p>
@@ -257,15 +256,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>If you don’t have access to a web server, you can still view the files on your local machine by downloading them using <a href="https://filezilla-project.org/">FileZilla</a> or another file transfer program.</p>
 <p>Create a <code>public_html</code> directory in your home. This will allow you to view files directly on the web.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> ~/public_html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> ~/public_html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Running <code>cd</code> insures you are in your home space (although you should be there already).</p>
 <p>You should now be able to access files through <code>https://bifx-core3.bio.ed.ac.uk/~UUN</code> replacing the UUN with your own UUN.</p>
 <p><strong>Note:</strong> This is open to the public, so do not use this directory to store any private or sensitive information. You should NOT make your entire home folder visible via public_html.</p>
 </section>
 <section id="set-up-a-workshop-directory" class="level3">
 <h3 class="anchored" data-anchor-id="set-up-a-workshop-directory">Set up a workshop directory</h3>
-<p>During one of our previous workshops, we downloaded sequencing data that we will use again today. We have subsampled the data to make sure commands do not take a long time to run. To make sure the data is available for everyone, please copy the data to your home folder. This is the folder we will use to create a Snakemake pipeline.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-R</span> /library/training/ASD/05_BBP/ ~/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>During one of our previous workshops, we downloaded sequencing data that we will use again today. We have subsampled the data to make sure commands do not take a long time to run. To make sure the data is available for everyone, please copy the data to your home folder. This is the folder we will use to create Shell scripts and a Snakemake pipeline.</p>
+<!-- suggested edit
+``` bash
+cp -R /library/training/ASD/05_BBP/ ~/
+```
+-->
+<p>First we will create a working directory for today’s workshop, next we will create symbolic links (shortcuts) to the data folders;</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> 05_BBP</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> /library/training/ASD/05_BBP/<span class="pp">*</span> ~/05_BBP/.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To be able to easily see any of the results through your <code>public_html</code> directory, create a symbolic link to the workshop directory inside the folder.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/public_html</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -275,10 +282,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Or if you are not working on the DRP server.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">## No need to run this if working on the DRP-HCB bioinformatics server</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://bifx-core3.bio.ed.ac.uk/training/ASD/BBP.tar.gz</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzvf</span> BBP.tar.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Here we are creating a new ‘fastq’ directory and a symbolic link (shortcut) to the FASTQ data which will be used later;</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> fastq</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> /library/training/ASD/03_HTSDAC/data/<span class="pp">*</span>fastq.gz fastq/.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzvf</span> BBP.tar.gz</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> 05_BBP</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>

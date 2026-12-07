@@ -454,6 +454,11 @@ rule all:
         trimming = expand("data/{sample}_{orientation}_val_{orientation}.fq.gz", sample=samples, orientation=orientations)
 ```
 
+To make sure our multiqc also takes into account that we added orientation, we have to change the input for the multiqc rule to the following.
+
+``` bash
+	input: expand("data/{sample}_{orientation}_fastqc.zip", sample=samples, orientation=orientations)
+```
 As you can see, Snakemake is flexible, but can become complex easily. For more information about Snakemake and help getting started, take a look at the [Snakemake tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html). There is also a more in depth training on Snakemake available on [carpentry](https://carpentries-incubator.github.io/snakemake-novice-bioinformatics/)
 
 

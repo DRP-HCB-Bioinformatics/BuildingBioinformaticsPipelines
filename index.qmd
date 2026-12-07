@@ -7,7 +7,7 @@ Welcome to the Building Bioinformatics Pipelines day, today we will go over seve
 During this course you will learn to:
 
 -   Create Bash scripts to run commands
--   Make flexible loops to run commands on multiple files
 -   Create Snakemake workflows
+-   Discuss the Pros and Cons of each method
 
 This course is hosted by the Bioinformatics Core at the [DRP-HCB](https://biology.ed.ac.uk/drp).

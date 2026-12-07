@@ -67,16 +67,9 @@ You should now be able to access files through
 
 During one of our previous workshops, we downloaded sequencing data that we will use again today. We have subsampled the data to make sure commands do not take a long time to run. To make sure the data is available for everyone, please copy the data to your home folder. This is the folder we will use to create Shell scripts and a Snakemake pipeline.
 
-<!-- suggested edit
+
 ``` bash
 cp -R /library/training/ASD/05_BBP/ ~/
-```
--->
-
-First we will create a working directory for today's workshop, next we will create symbolic links (shortcuts) to the data folders;
-``` bash
-mkdir 05_BBP
-ln -s /library/training/ASD/05_BBP/* ~/05_BBP/.
 ```
 
 To be able to easily see any of the results through your `public_html` directory, create a symbolic link to the workshop directory inside the folder. 

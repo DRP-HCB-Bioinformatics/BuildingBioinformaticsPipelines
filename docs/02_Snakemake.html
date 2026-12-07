@@ -246,7 +246,7 @@ Solution
 </div>
 </details>
 </div>
-<p>It is import to know what we want our script to do before writing code with Snakemake. We need to know what files go in, which files come out and what the command needs to be run to get from the input to the output. But first, what actually is Snakemake?</p>
+<p>It is important to know what we want our script to do before writing code with Snakemake. We need to know what files go in, which files come out and what the command needs to be run to get from the input to the output. But first, what actually is Snakemake?</p>
 <section id="snakemake" class="level2">
 <h2 class="anchored" data-anchor-id="snakemake">Snakemake</h2>
 <p>Snakemake can help the writing of reliable, scalable and reproducible scientific workflows as a series of chained <strong>rules</strong>. Simple workflows to replace shell scripts can be written in a few lines of code, while for more complex cases there is support for conda integration, software containers, cluster execution, cloud execution, etc. You can also add Python and R code directly into your workflow.</p>
@@ -289,7 +289,7 @@ Solution
 <li>The file names and the shell command are all in “quotes”.</li>
 </ul>
 </div>
-<p>Save this rule into a file, make sure the file named <code>Snakefile</code>. We can use <code>nano</code> to do this on the server. Once saved into a file, lets take a look and see what happens when we run this rule.</p>
+<p>Save this rule into a file, make sure the file is named <code>Snakefile</code>. We can use <code>nano</code> to do this on the server. Once saved into a file, lets take a look and see what happens when we run this rule.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-j</span> 1 SRR15372746_ss_1.fastq.count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this command the <code>-j</code> indicates how many cores can be used.</p>
 <div class="challenge">
